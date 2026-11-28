@@ -162,7 +162,7 @@ function openProject(k){
    if(!paused&&!hovering&&!touching&&!strip.contains(document.activeElement)&&!document.hidden&&now>=resumeAt&&rect.bottom>0&&rect.top<innerHeight&&limit>2){
     if(direction>0&&strip.scrollLeft>=limit-1){direction=-1;resumeAt=now+1200;fraction=0;}
     else if(direction<0&&strip.scrollLeft<=1){direction=1;resumeAt=now+1200;fraction=0;}
-    else{fraction+=dt*.035;const pixels=Math.floor(fraction);if(pixels){strip.scrollLeft=Math.max(0,Math.min(limit,strip.scrollLeft+direction*pixels));fraction-=pixels;}}
+    else{fraction+=dt*.045;const pixels=Math.floor(fraction);if(pixels){strip.scrollLeft=Math.max(0,Math.min(limit,strip.scrollLeft+direction*pixels));fraction-=pixels;}}
    }
    frame=requestAnimationFrame(tick);
   }

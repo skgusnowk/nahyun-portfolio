@@ -278,19 +278,28 @@
 .csv-image-scroll {width:100%;overflow-x:auto;overscroll-behavior-inline:contain;}
 .case-screen.case-memoria .group-data .csv-image-scroll>img.inline-art {width:100%;height:auto;max-height:none;min-width:1050px;max-width:none;background:transparent;}
 .case-screen.case-memoria .group-data .media-tile.code-media {width:min(100%,570px);justify-self:center;}
-.case-screen.case-stockwave .group-board,.case-screen.case-stockwave .group-play {--gallery-width:1120px;}
-.case-screen.case-stockwave .group-board .media-gallery,.case-screen.case-stockwave .group-play .media-gallery.single {grid-template-columns:minmax(0,1fr);max-width:1080px;}
-.case-screen.case-stockwave .group-board .media-tile.readable-image>img.inline-art,
-.case-screen.case-stockwave .group-play .media-tile.readable-image>img.inline-art {width:100%;height:auto;max-height:none;object-fit:contain;background:transparent;}
-.case-screen.case-illustration .chapter {--gallery-width:980px;}
-.case-screen.case-illustration .chapter .media-gallery {grid-template-columns:minmax(0,1fr);max-width:900px;}
-.case-screen.case-illustration .chapter .media-tile.readable-image {max-width:900px;justify-self:center;}
-.case-screen.case-illustration .group-drawing .media-tile.readable-image {max-width:580px;}
-.case-screen.case-illustration .group-logos .media-tile.readable-image:has(img[src*="2D_UGKNLogo"]) {max-width:360px;}
-.case-screen.case-illustration .chapter .media-tile.readable-image>img.inline-art {height:auto;max-height:none;width:100%;object-fit:contain;background:transparent;}
+/* V16 — moderate artwork sizes; two tabletop photos side by side. */
+.case-screen.case-stockwave .group-board {--gallery-width:1080px;}
+.case-screen.case-stockwave .group-board .media-gallery {grid-template-columns:repeat(2,minmax(0,1fr));max-width:1080px;gap:20px;align-items:start;}
+.case-screen.case-stockwave .group-board .media-tile.readable-image>img.inline-art {width:100%;height:auto;max-height:430px;object-fit:contain;background:transparent;}
+.case-screen.case-stockwave .group-play {--gallery-width:680px;}
+.case-screen.case-stockwave .group-play .media-gallery.single {grid-template-columns:minmax(0,1fr);max-width:680px;}
+.case-screen.case-stockwave .group-play .media-tile.readable-image>img.inline-art {width:100%;height:auto;max-height:440px;object-fit:contain;background:transparent;}
+.case-screen.case-illustration .chapter {--gallery-width:900px;}
+.case-screen.case-illustration .chapter .media-gallery {grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;gap:22px;align-items:center;}
+.case-screen.case-illustration .chapter .media-gallery.single {grid-template-columns:minmax(0,1fr);max-width:500px;}
+.case-screen.case-illustration .chapter .media-tile.readable-image {max-width:500px;justify-self:center;}
+.case-screen.case-illustration .group-drawing .media-tile.readable-image {max-width:335px;}
+.case-screen.case-illustration .group-logos .media-tile.readable-image:has(img[src*="2D_UGKNLogo"]) {max-width:240px;}
+.case-screen.case-illustration .chapter .media-tile.readable-image>img.inline-art {height:auto;max-height:475px;width:100%;object-fit:contain;background:transparent;}
 .case-screen.case-illustration img[src*="2D_UGKNLogo"] {image-rendering:pixelated;}
+.case-screen.case-illustration .case-hero-art {max-width:480px;}
 .case-screen.case-illustration .case-hero-art .hero-media {height:auto;aspect-ratio:auto;background:transparent;}
 .case-screen.case-illustration .case-hero-art .hero-media>img {height:auto;max-height:none;display:block;}
+@media(max-width:650px){
+ .case-screen.case-stockwave .group-board .media-gallery,.case-screen.case-illustration .chapter .media-gallery {grid-template-columns:minmax(0,1fr);}
+ .case-screen.case-stockwave .group-board .media-tile.readable-image>img.inline-art,.case-screen.case-stockwave .group-play .media-tile.readable-image>img.inline-art {max-height:none;}
+}
 /* Smooth, slow scrolling with manual controls. No snap that could interrupt movement. */
 .case-vfx .vfx-filmstrip {scroll-snap-type:none;scroll-behavior:auto;}
 .case-vfx .vfx-filmstrip>.media-tile {scroll-snap-align:none;}
