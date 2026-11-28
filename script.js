@@ -69,11 +69,15 @@ function pdfTile(m){
  const src=esc(m.src), cap=esc(m.caption);
  return `<figure class="media-tile pdf wide-media"><div class="pdf-head"><strong>${cap}</strong><a href="${src}" target="_blank" rel="noopener">Open PDF ↗</a><a href="${src}" download>Download ↓</a></div><iframe src="${src}#view=FitH&toolbar=1" title="${cap} — embedded PDF" loading="lazy"></iframe><figcaption>Original project document · scroll within the viewer. <a href="${src}" target="_blank" rel="noopener">Open separately if your browser does not display PDFs.</a></figcaption></figure>`;
 }
+function enlargedImage(m,key){
+ return m.type==='image' && ((key==='schrodinger' && m.group==='production') || key==='stockwave' || key==='standdown' || (key==='panopticon' && ['production','ui','art'].includes(m.group)));
+}
 function tile(m,key){
  const c=esc(m.caption),src=esc(m.src), extra=(m.wide?' wide-media':'')+(m.compact?' compact-media':'')+(m.pixelMotion?' pixel-motion':'')+(m.planned?' planned-media':'')+(m.code?' code-media':'');
  if(m.type==='pdf')return pdfTile(m);
  if(m.type==='video')return `<figure class="media-tile${extra}"><video controls muted autoplay loop playsinline preload="metadata" ${m.poster?`poster="${esc(m.poster)}"`:''} src="${src}"></video><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">Gameplay video will appear when the file is added.</p>':''}</figure>`;
- return `<figure class="media-tile${extra}"><img class="zoomable ${pixel(key)?'pixel':''}" src="${src}" alt="${c}" loading="lazy" data-zoom="${src}" data-caption="${c}"${m.fallbacks?` data-fallbacks="${esc(JSON.stringify(m.fallbacks))}"`:""}><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">This image will appear when the file is added.</p>':''}</figure>`;
+ const enlarged=enlargedImage(m,key);
+ return `<figure class="media-tile${extra}${enlarged?' readable-image':''}"><img class="${enlarged?'inline-art':'zoomable'} ${pixel(key)&&!enlarged?'pixel':''}" src="${src}" alt="${c}" loading="lazy"${enlarged?'':` data-zoom="${src}" data-caption="${c}"`}${m.fallbacks?` data-fallbacks="${esc(JSON.stringify(m.fallbacks))}"`:""}><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">This image will appear when the file is added.</p>':''}</figure>`;
 }
 function mediaPanel(key,group){
  const featured={memoria:['MEMORIA_THUMBNAIL.png'],standdown:['STANDDOWN_FullGameplay.mp4','StandDown_Logo.png'],schrodinger:['gametitile_background.gif','logo.png'],vfx:[],modeling:['3DModeling_Snorlax3.png'],illustration:['2D_Characters.jpg']};
@@ -91,7 +95,7 @@ function chapterHTML(section,k,i){
  }
  if(k==='vfx'&&section.group==='effects')return `<article class="chapter visual-chapter vfx-filmstrip-section" id="section-${k}-${i}">${header}<div class="filmstrip-toolbar"><span class="label">09 UNITY MOTION STUDIES / SCROLL SIDEWAYS</span><div class="filmstrip-buttons"><button class="light-button filmstrip-prev" aria-label="Previous VFX video">←</button><button class="light-button filmstrip-next" aria-label="Next VFX video">→</button></div></div><div class="vfx-filmstrip" tabindex="0" aria-label="Nine Unity VFX videos — scroll horizontally">${(media.vfx||[]).map(m=>tile(m,k)).join('')}</div><p class="label filmstrip-hint">SCROLL SIDEWAYS TO EXPLORE ALL NINE VIDEOS →</p></article>`;
  const body=section.group==='none'?'':mediaPanel(k,section.group);
- return `<article class="chapter ${body?'visual-chapter':'text-chapter'}" id="section-${k}-${i}">${header}${body?`<div class="chapter-media">${body}</div>`:''}</article>`;
+ return `<article class="chapter ${body?'visual-chapter':'text-chapter'} group-${esc(section.group)}" id="section-${k}-${i}">${header}${body?`<div class="chapter-media">${body}</div>`:''}</article>`;
 }
 function metaHTML(p){
  const m=p.meta;if(!m)return `<div class="role-line"><span class="label">MY ROLE</span><strong>${esc(p.role)}</strong></div>`;
@@ -124,7 +128,7 @@ function openProject(k){
  $('#back-case').addEventListener('click',()=>show(previous));
  $('#case').querySelectorAll('.planned-media img,.planned-media video').forEach(el=>{
    const fallbacks=el.dataset.fallbacks?JSON.parse(el.dataset.fallbacks):[];
-   const reveal=()=>{if(fallbacks.length){const next=fallbacks.shift();el.src=next;el.dataset.zoom=next;return;}el.classList.add('hidden');el.closest('figure').querySelector('.media-missing')?.classList.remove('hidden');};
+   const reveal=()=>{if(fallbacks.length){const next=fallbacks.shift();el.src=next;if(el.hasAttribute('data-zoom'))el.dataset.zoom=next;return;}el.classList.add('hidden');el.closest('figure').querySelector('.media-missing')?.classList.remove('hidden');};
    el.addEventListener('error',reveal);
    if(el.tagName==='IMG'&&el.complete&&!el.naturalWidth)reveal();
    if(el.tagName==='VIDEO'&&el.error)reveal();

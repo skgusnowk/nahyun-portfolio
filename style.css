@@ -226,3 +226,39 @@
  .case-memoria .media-gallery>.media-tile>img,.case-memoria .media-gallery>.media-tile>video,.case-memoria .comparison-image img,.case-memoria .media-gallery>.code-media>img{height:auto;max-height:none;min-height:0}
  .case-vfx .vfx-filmstrip>.media-tile{flex-basis: min(510px,82vw)!important}
 }
+
+/* V14 — targeted, modest enlargement for project photography and production evidence. */
+.case-screen.case-schrodinger .group-production,
+.case-screen.case-stockwave .group-board,
+.case-screen.case-stockwave .group-play,
+.case-screen.case-standdown .group-characters,
+.case-screen.case-standdown .group-world,
+.case-screen.case-standdown .group-props,
+.case-screen.case-panopticon .group-production,
+.case-screen.case-panopticon .group-ui,
+.case-screen.case-panopticon .group-art {
+  --gallery-width:1140px;
+  --readable-height:clamp(230px,25vw,355px);
+}
+.case-screen.case-panopticon .group-production {--gallery-width:1160px;--readable-height:clamp(245px,26vw,365px)}
+.case-screen .media-tile.readable-image>img.inline-art {
+  width:100%;height:var(--readable-height,355px);max-height:none;
+  object-fit:contain;cursor:default;
+}
+.case-screen.case-schrodinger .group-production .media-gallery.single,
+.case-screen.case-stockwave .group-play .media-gallery.single {max-width:790px}
+.case-screen.case-schrodinger .group-production .media-gallery .readable-image.wide-media,
+.case-screen.case-panopticon .group-production .media-gallery .readable-image.wide-media {max-width:900px;width:100%}
+.case-screen.case-schrodinger .group-production .media-gallery .readable-image.wide-media>img.inline-art,
+.case-screen.case-panopticon .group-production .media-gallery .readable-image.wide-media>img.inline-art {
+  height:auto;max-height:465px;object-fit:contain;
+}
+.case-screen.case-stockwave .group-play .media-tile.readable-image>img.inline-art {height:auto;max-height:420px}
+/* Preserve the existing video and PDF sizing; survey tiles and their zoom remain untouched. */
+.case-screen.case-panopticon .group-ui .media-tile:not(.readable-image) {max-width:501px;justify-self:center}
+@media(max-width:720px){
+  .case-screen .media-tile.readable-image>img.inline-art,
+  .case-screen.case-schrodinger .group-production .media-gallery .readable-image.wide-media>img.inline-art,
+  .case-screen.case-panopticon .group-production .media-gallery .readable-image.wide-media>img.inline-art,
+  .case-screen.case-stockwave .group-play .media-tile.readable-image>img.inline-art {height:auto;max-height:none}
+}
