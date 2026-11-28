@@ -1,4 +1,4 @@
-window.PROJECTS = {
+window.PROJECTS={
   "memoria": {
     "name": "MEMORIA",
     "type": "INTERACTION DESIGN / EXPERIENCE SYSTEMS / CREATIVE TECHNOLOGY",
@@ -16,56 +16,49 @@ window.PROJECTS = {
       "poster": "assets/memoria/MEMORIA_FULLGAMEPLAY-poster.jpg",
       "caption": "Full gameplay walkthrough"
     },
-    "lead": "I designed and developed a ten-round experience that turns remembering into a visible process: observe, reconstruct, compare and adapt.",
+    "lead": "I built MEMORIA to explore how time, color, shape and feedback can turn remembering into an interactive experience. I independently developed the reconstruction interface, adaptive progression and session-level performance summaries. **The prototype connects cognitive psychology with interaction design and creative coding**, rather than functioning as a diagnostic or validated assessment.",
     "sections": [
       {
         "tag": "01 / THE INTERACTIVE EXPERIMENT",
         "title": "Observe. Reconstruct. Compare.",
-        "body": "A randomized 3 × 3 board presents colored shapes. Users reconstruct the pattern and receive feedback on **position, shape, color and exact accuracy**.",
+        "body": "A randomized 3 × 3 board presents colored shapes. Users reconstruct the pattern and receive feedback on **position, shape, color and exact accuracy**. The comparison screen makes errors visible without reducing the experience to a single correct-or-incorrect answer.",
         "group": "flow",
         "layout": "split"
       },
       {
         "tag": "02 / REAL PLAYTEST FEEDBACK → REDESIGN",
         "title": "One question changed the interface.",
-        "body": "A friend with red-green color vision deficiency asked how other colorblind users would distinguish the controls. His informal feedback prompted **shape icons and optional color labels**, rather than reliance on similar controls.",
+        "body": "A friend with red-green color vision deficiency asked how other colorblind users would distinguish the controls. His informal feedback prompted **shape icons and optional color labels**, rather than reliance on similar controls. He did not experience difficulty himself. His question exposed assumptions in my original interface, leading me to separate shape and color controls and provide optional text cues.",
         "group": "iteration",
         "layout": "feature"
       },
       {
         "tag": "03 / FLEXIBLE WAYS TO PARTICIPATE",
         "title": "Give users control over the experience.",
-        "body": "**High contrast, color labels and 3–10 second observation time** are adjustable. Observation time is independent of difficulty, and settings persist across sessions.",
+        "body": "**High contrast, color labels and 3–10 second observation time** are adjustable. Observation time is independent of difficulty, and settings persist across sessions. These options offer different ways to read and pace the same task; their accessibility benefits have not been formally evaluated.",
         "group": "access",
         "layout": "split-reverse"
       },
       {
         "tag": "04 / ADAPTIVE DIFFICULTY",
         "title": "Respond to individual performance.",
-        "body": "Every two rounds by default, mean exact accuracy of **85% or higher increases the level; below 60% decreases it**. Otherwise the level stays the same. Five levels use 3, 3, 4, 4 and 5 objects.",
+        "body": "Every two rounds by default, mean exact accuracy of **85% or higher increases the level; below 60% decreases it**. Otherwise the level stays the same. Five levels use 3, 3, 4, 4 and 5 objects. The number of objects increases across levels, while observation time remains user-controlled. Levels with identical object counts do not necessarily increase task complexity.",
         "group": "adaptive",
         "layout": "feature"
       },
       {
         "tag": "05 / RESPONSIVE SYSTEMS & LEGIBLE FEEDBACK",
         "title": "Make performance visible.",
-        "body": "The ten-round session shows **accuracy, reconstruction time and difficulty progression** through visual summaries.",
+        "body": "The ten-round session shows **accuracy, reconstruction time and difficulty progression** through visual summaries. Position, shape, color and exact scores distinguish aspects of a reconstruction, while session graphs make progress and timing visible.",
         "group": "results",
         "layout": "split"
       },
       {
         "tag": "06 / DATA LOGGING",
         "title": "Record the interaction.",
-        "body": "**20 CSV fields per round** capture accuracy, timing, difficulty, session IDs and accessibility settings. The logging infrastructure supports potential future research; it is not evidence of a completed study.",
+        "body": "**20 CSV fields per round** capture accuracy, timing, difficulty, session IDs and accessibility settings. The logging infrastructure supports potential future research; it is not evidence of a completed study. The logger records the actual observation duration and whether contrast and color labels were enabled, alongside the scoring version.",
         "group": "data",
         "layout": "feature"
-      },
-      {
-        "tag": "07 / REFLECTION",
-        "title": "From prototype to research.",
-        "body": "MEMORIA has not undergone formal human-participant research or validation. With appropriate research ethics approval, I hope to investigate **how visual perception, presentation and observation time influence memory and interaction**, and refine the design with people with diverse perceptual needs.",
-        "group": "none",
-        "layout": "statement"
       }
     ],
     "meta": {
@@ -75,6 +68,11 @@ window.PROJECTS = {
       "skills": "Interaction Design, UI/UX, Creative Coding, Adaptive Systems, Accessibility, Data Visualization",
       "teamSize": 1,
       "collaborators": []
+    },
+    "reflection": {
+      "learned": "A peer’s question showed me how easily **my own perceptual assumptions** can become part of an interface. Translating that feedback into working options connected design, cognition and implementation.",
+      "limits": "MEMORIA has not undergone **formal human-participant research or validation**. Informal feedback does not establish accessibility or cognitive measurement validity. The current task uses a small set of visual features and a simple accuracy-based adaptation rule.",
+      "next": "With appropriate research ethics approval, I hope to investigate how **visual perception, information presentation and observation time** influence memory and interaction, and refine the prototype in collaboration with people with diverse perceptual needs."
     }
   },
   "panopticon": {
@@ -85,33 +83,33 @@ window.PROJECTS = {
     "headline": "Design the feeling of being observed.",
     "intro": "An **in-development psychological survival-horror capstone** by a 13-person team. I lead production and contribute UI and 2D art.",
     "hero": "PANOPTICON_LOGO",
-    "lead": "The footage shows the collaborative team build. My contributions focus on production, investigative interfaces and selected textures, not the underlying gameplay code.",
+    "lead": "Panopticon is a psychological survival-horror game developed by a 13-person capstone team, with completion planned for Spring 2027. I lead sprint planning, documentation and cross-disciplinary coordination, while also designing selected investigative interfaces and creating texture/2D assets.\n\nThe playtest footage is a collaborative team build. Within it, the forensic photography interface is part of my UI design work; I am not claiming to have programmed the photography mechanic or created the rest of the gameplay.",
     "sections": [
       {
         "tag": "01 / PRODUCTION · SYSTEMS FOR COLLABORATION",
         "title": "Give the team a shared direction.",
-        "body": "I maintain **sprint trackers, task ownership, dependencies and milestones**, coordinating art, design and engineering.",
+        "body": "I built and maintained **Google Sheets production trackers** covering ownership, deadlines, dependencies and priorities; facilitated cross-department communication; and organized vertical-slice milestones and documentation. This work focuses on the experience of building together—not just managing a checklist.",
         "group": "production",
         "layout": "split"
       },
       {
         "tag": "02 / UI/UX · THE LANGUAGE OF INVESTIGATION",
         "title": "Design the investigative interface.",
-        "body": "My UI work includes **case files, surveillance screens, the start screen, Conspiracy Board prototype and forensic photography UI**. The underlying mechanics are team work.",
+        "body": "I designed the case-file introduction, CCTV-related screens, the start-screen presentation, a Conspiracy Board UI prototype, and the **forensic photography interface** visible in the team gameplay capture. These selected interface contributions help shape how evidence, viewpoints and camera feedback are presented. The photography mechanic’s code and the game’s underlying puzzle systems are team work, not my individual programming contribution.",
         "group": "ui",
         "layout": "feature"
       },
       {
         "tag": "03 / 2D ART · SURFACE & ATMOSPHERE",
         "title": "Create surface and atmosphere.",
-        "body": "I contributed character exploration, key and prop textures to the early-2000s horror visual direction.",
+        "body": "My selected artwork includes **character exploration and material studies** for keys and props. The drawings are presented as cropped artwork rather than screenshots of the drawing application. I also contributed textures to support the game's early-2000s survival-horror atmosphere.",
         "group": "art",
         "layout": "split-reverse"
       },
       {
         "tag": "04 / PLAYTEST · ITERATION",
         "title": "Turn playtest feedback into priorities.",
-        "body": "I designed surveys and synthesized feedback on **photography controls, fixed-camera transitions and evidence-to-puzzle clarity**.",
+        "body": "I designed the **multi-section playtest survey** and organized the responses to identify iteration priorities. Feedback highlighted photography activation/confirmation, fixed-camera transitions and the evidence-to-puzzle relationship. The gameplay walkthrough above provides team-build context; this section focuses on my playtest-research contributions.",
         "group": "testing",
         "layout": "text"
       }
@@ -131,6 +129,12 @@ window.PROJECTS = {
       "status": "In development",
       "completion": "Spring 2027",
       "team": "Team Sugar Glider"
+    },
+    "reflection": {
+      "ongoing": true,
+      "learned": "Production and playtesting have reinforced the importance of **clear ownership and clear interaction feedback** in a complex collaborative game.",
+      "limits": "The current build remains in development; photography feedback, camera transitions and the evidence-to-puzzle relationship are still iteration priorities.",
+      "next": "The team’s next steps are to refine investigative interaction and communicate evidence more clearly, then evaluate changes in subsequent playtests."
     }
   },
   "standdown": {
@@ -145,33 +149,33 @@ window.PROJECTS = {
       "VIEW THE PROJECT ON ITCH.IO",
       "https://kylecampbell.itch.io/stand-down"
     ],
-    "lead": "I contributed gameplay concepts, decision mechanics, design documentation and original 2D illustrations.",
+    "lead": "STAND DOWN uses the uncomfortable space between action and inaction as its primary design material. The decisions, visual atmosphere and character illustrations create tension without requiring traditional combat. My work included game-design documentation, choice-system design, selected 2D character and environment illustrations, and production support.",
     "sections": [
       {
         "tag": "EXPERIENCE CONCEPT",
         "title": "Tension without combat.",
-        "body": "Environmental cues, sound and limited control turn waiting into the central interaction.",
+        "body": "The central design choice was to **replace conventional action** with an atmosphere of waiting. Limited agency and uncertain outcomes invite players to focus on their own expectations and the pressure of routine.",
         "group": "gameplay",
         "layout": "feature"
       },
       {
         "tag": "CHARACTER DEVELOPMENT",
         "title": "Give stress a human face.",
-        "body": "I created character illustrations and portraits to convey relationships and changes in tone.",
+        "body": "**Character illustrations and portraits** establish relationships, vulnerability and personality. Repeated visual states work with dialogue and decisions to communicate changes in tone.",
         "group": "characters",
         "layout": "split"
       },
       {
         "tag": "WORLD & INTERFACE",
         "title": "Build a sense of place.",
-        "body": "Environment assets and narrative scenes support the constrained setting.",
+        "body": "**Environment studies, props and the phone interface** support the sense of constrained space and a life continuing outside the immediate scene. The visual language complements the experience rather than distracting from its pacing.",
         "group": "world",
         "layout": "split-reverse"
       },
       {
         "tag": "WHAT THE FORMAT ENABLED",
         "title": "Details that support the narrative.",
-        "body": "Props and the phone interface communicate everyday life within the experience.",
+        "body": "The project strengthened my interest in interactive media as a way to communicate subjective states: **anticipation, restriction and uncertainty** can become mechanics and visual choices, not just story exposition.",
         "group": "props",
         "layout": "statement"
       }
@@ -204,6 +208,11 @@ window.PROJECTS = {
           "role": "Engineer"
         }
       ]
+    },
+    "reflection": {
+      "learned": "The project taught me how **pacing, restricted agency and visual atmosphere** can communicate an internal experience without relying on conventional combat.",
+      "limits": "The simulation represents a designed interpretation of vigilance and waiting, not a validated depiction of every military experience or a measure of psychological stress.",
+      "next": "I would examine how players interpret the quieter moments, compare alternative pacing and feedback choices, and refine the narrative around their responses."
     }
   },
   "schrodinger": {
@@ -218,33 +227,33 @@ window.PROJECTS = {
       "VIEW GAME ON ITCH.IO",
       "https://katerinawang.itch.io/schrodingers-curiosity"
     ],
-    "lead": "My visual work connects readable controls with expressive pixel-art characters and environments.",
+    "lead": "As Lead Producer, UI Designer and 2D Artist, I connected visual consistency with the practical needs of a collaborative team. I created assets that communicate at game scale while coordinating production across disciplines.",
     "sections": [
       {
         "tag": "PRODUCTION & COORDINATION",
         "title": "Coordinate across disciplines.",
-        "body": "I coordinated **task ownership, schedules and milestones** across a six-person team.",
+        "body": "As Lead Producer, I **tracked responsibilities** and kept development moving between visual and technical contributors. The production documentation reflects my coordination role, while the artwork below highlights my visual contributions.",
         "group": "production",
         "layout": "split"
       },
       {
         "tag": "CHARACTER DESIGN & ANIMATION",
         "title": "Characters in motion.",
-        "body": "I created black- and white-cat sprites, portraits and animated movement cycles.",
+        "body": "**Black- and white-cat sprites**, portrait sheets, idle and running sequences use simplified forms and expressive timing to make two characters readable at game scale.",
         "group": "characters",
         "layout": "feature"
       },
       {
         "tag": "ENVIRONMENTS & WORLD",
         "title": "Build a cohesive world.",
-        "body": "Factory environments, title artwork and transitions establish the visual identity.",
+        "body": "**Factory environments**, animated title artwork and transitions establish a recognizable world without overwhelming its small characters. The environment section shows distinct compositions; duplicated factory background exports are omitted from the presentation.",
         "group": "environment",
         "layout": "split-reverse"
       },
       {
         "tag": "INTERFACE & FEEDBACK",
         "title": "Make interaction readable.",
-        "body": "I designed **menu states, controls and feedback assets** at game scale.",
+        "body": "**Menu states, controls**, collectible objects and other UI assets help players understand what is interactive. Button graphics and sprite sheets are presented separately from character art to make the system-level work clear.",
         "group": "ui",
         "layout": "split"
       }
@@ -282,6 +291,11 @@ window.PROJECTS = {
       "src": "assets/schrodinger/schrodingers-full-gameplay.mp4",
       "caption": "FULL GAMEPLAY / Collaborative team build",
       "planned": true
+    },
+    "reflection": {
+      "learned": "Designing at a small pixel scale taught me to use **silhouette, timing and consistent visual feedback** to communicate, while production required coordinating the needs of art, design and engineering.",
+      "limits": "The project was developed within a course schedule. Its visual system is tailored to this game; broader usability and accessibility have not been established.",
+      "next": "I would explore more systematic testing of menu readability, animation cues and control feedback, and document a reusable pixel-art UI system for future collaborations."
     }
   },
   "stockwave": {
@@ -292,26 +306,26 @@ window.PROJECTS = {
     "headline": "Learn markets through play.",
     "intro": "An original tabletop learning game translating stock-market concepts into **physical rules and player decisions**.",
     "hero": "Stockwave_wholelayout",
-    "lead": "I conceived the original game, designed its rules, stock-price mechanics, event cards and logo, and led production.",
+    "lead": "I conceived STOCKWAVE as an interactive learning system rather than a static lesson. Instead of explaining market behavior through lecture alone, it invites players to understand uncertainty through visible choices, shared negotiation and the material logic of cards, money and shifting values. I developed the original concept, event content, stock-value mechanics, rules and visual identity, then led production of its physical form.",
     "sections": [
       {
         "tag": "SYSTEMS INTO PLAY",
         "title": "Turn markets into decisions.",
-        "body": "**Stock prices and event cards** introduce uncertainty and make financial choices visible.",
+        "body": "I translated **stock prices, fluctuating values and investments** into a participatory system people could understand by making decisions inside it. Event cards interrupt expectations, create uncertainty and turn abstract financial behavior into something negotiated between players.",
         "group": "board",
         "layout": "feature"
       },
       {
         "tag": "PHYSICAL PROTOTYPING",
         "title": "Prototype a shared system.",
-        "body": "The board, cards and money make the rules tangible in a collaborative experience.",
+        "body": "The **board, printed cards, money and logo system** turn numerical relationships into a social and visual experience. Playtesting helps reveal whether the system remains legible when several people are making decisions at once.",
         "group": "play",
         "layout": "split"
       },
       {
         "tag": "RULES & COMMUNICATION",
         "title": "Make the rules readable.",
-        "body": "I developed the **ruleset and instructional content** to help players understand and run the game.",
+        "body": "I prepared the game’s **instructions, event content and supporting documentation** so the system could travel beyond me. The ruleset and booklet frame STOCKWAVE as a designed learning experience: something others can pick up, interpret and run for themselves.",
         "group": "docs",
         "layout": "split-reverse"
       }
@@ -336,6 +350,11 @@ window.PROJECTS = {
           "role": "System Designer"
         }
       ]
+    },
+    "reflection": {
+      "learned": "I learned that **rules and physical components are interfaces**: players encounter financial concepts through choices, consequences and the shared interpretation of the game.",
+      "limits": "The game simplifies real markets into a playable model; it is not financial instruction or evidence of measured learning gains.",
+      "next": "I would test whether players can explain key market concepts after play, refine the rulebook using their feedback and explore alternative scenarios for different experience levels."
     }
   },
   "vfx": {
@@ -344,14 +363,14 @@ window.PROJECTS = {
     "kicker": "01 / CREATIVE ARCHIVE · MOTION",
     "role": "Realtime VFX Artist",
     "headline": "Design with movement.",
-    "intro": "Nine real-time studies of weather, light, energy and motion.",
+    "intro": "Nine real-time visual effects studies, **all created in Unity**.",
     "hero": "vfx_portal",
-    "lead": "Each clip explores a distinct particle or motion behavior.",
+    "lead": "I explored particle behavior, light, motion and atmosphere through nine individual Unity effects, rather than a single game. The studies examine how timing and visual cues communicate energy and changes of state.",
     "sections": [
       {
         "tag": "MOVEMENT STUDIES",
         "title": "Nine motion studies.",
-        "body": "Explore the effects and their timing, force and atmosphere.",
+        "body": "Blizzard, destruction, energy, environment, flamethrower, lightning, portal, spaceship thruster and stylized explosion — all made in **Unity**. Scroll horizontally to explore each playable clip.",
         "group": "effects",
         "layout": "wide"
       }
@@ -365,26 +384,26 @@ window.PROJECTS = {
     "headline": "Explore form and surface.",
     "intro": "Character, hard-surface and environment modeling studies.",
     "hero": "3DModeling_Snorlax3",
-    "lead": "Selected experiments with geometry, materials and spatial composition.",
+    "lead": "A collection of tools and visual problems rather than a single product: character sculpting, weapon surfacing and spatial layouts require different decisions about how form is perceived.",
     "sections": [
       {
         "tag": "ZBRUSH × SUBSTANCE PAINTER",
         "title": "Snorlax / Sculpt & surface.",
-        "body": "Modeled in **ZBrush**, textured in Adobe Substance 3D Painter.",
+        "body": "The character was modeled in **ZBrush** and textured in **Substance Painter**. These studies explore how sculpted volume and surface finish influence the impression of a recognizable form.",
         "group": "snorlax",
         "layout": "feature"
       },
       {
         "tag": "MAYA × SUBSTANCE PAINTER",
         "title": "Axe / Geometry & texture.",
-        "body": "Modeled in **Maya**, textured in Adobe Substance 3D Painter; includes UV preparation.",
+        "body": "The axe was modeled in **Maya** and textured in **Substance Painter**, with UV and material studies showing how a hard-surface prop is built and finished.",
         "group": "weapon",
         "layout": "split"
       },
       {
         "tag": "MAYA",
         "title": "Interior / Spatial composition.",
-        "body": "Created in **Maya**, exploring geometry, lighting and layout.",
+        "body": "The environment room studies were created in **Maya**, exploring placement, geometry, lighting and the readability of a digital space.",
         "group": "room",
         "layout": "split-reverse"
       }
@@ -398,26 +417,26 @@ window.PROJECTS = {
     "headline": "Tell stories through images.",
     "intro": "Illustration, graphic identity, character and texture studies.",
     "hero": "2D_Drawing",
-    "lead": "Selected visual work across different media and tools.",
+    "lead": "This archive moves between narrative illustration, graphic identity, character work and surface design. I approach them as different communication problems: how an image holds tension, how a logo creates recognition, and how a texture or character gives form to a world.",
     "sections": [
       {
         "tag": "NARRATIVE ILLUSTRATION / VISUAL CONTRAST",
         "title": "Two images. One uneasy reflection.",
-        "body": "Contrasting figures, muted surroundings and an orange garment convey tension through **visual storytelling**.",
+        "body": "A woman stands facing a mirror. Her visible figure and the figure reflected back tell different stories. I used an expressive, oil-pastel-like finish, muted surroundings and a sharply contrasting orange garment to create tension between what is experienced and what is perceived. The image relies on composition, symbolism and **visual storytelling** rather than explanatory text.",
         "group": "drawing",
         "layout": "split"
       },
       {
         "tag": "GRAPHIC IDENTITY / TWO DIFFERENT TOOLS",
         "title": "Two graphic identities.",
-        "body": "Skyland Sprint — **Adobe Illustrator**. UGKN — **Aseprite**.",
+        "body": "I created the Skyland Sprint logo in **Adobe Illustrator**, exploring expressive lettering and dimensional shape. The UGKN logo was made in **Aseprite**, using a different approach to form and digital graphics. These pieces show how tool choice and visual language shift with the communication goal.",
         "group": "logos",
         "layout": "split"
       },
       {
         "tag": "PHOTOSHOP / CHARACTERS & TEXTURES",
         "title": "Characters & surfaces.",
-        "body": "**Adobe Photoshop** studies in expressive figures and repeatable tiles.",
+        "body": "My **Adobe Photoshop** studies include character drawings and textured tiles. One asks how personality can live in line and silhouette; the other explores how repeated graphic material establishes an environment. They demonstrate different kinds of image-making under one visual practice.",
         "group": "photoshop",
         "layout": "split-reverse"
       }
@@ -429,20 +448,20 @@ window.PROJECTS = {
     "kicker": "RESEARCH PRACTICE / 01",
     "role": "Undergraduate Research Assistant",
     "headline": "How does an environment change our sense of time?",
-    "intro": "Undergraduate research assistance in **time perception and immersive environments**.",
-    "lead": "Aug 2026 – Present · University of Utah",
+    "intro": "At VAAST Lab, I support participant-facing behavioral research on how visual environments influence time perception, alongside Unity-based VR environment preparation.",
+    "lead": "Aug 2026 – Present · University of Utah\n\nMy work connects two sides of an experiment: consistent participant sessions and careful virtual-environment preparation. In an in-person time-perception study, participants view images, respond to simple addition questions, reproduce the time an image was displayed and rate its apparent vastness. The study involves 80 trials and an approximately 45-minute session.",
     "sections": [
       {
-        "tag": "PARTICIPANT TESTING",
-        "title": "Participant-facing research.",
-        "body": "I administer standardized sessions involving visual stimuli, time reproduction and vastness ratings.",
+        "tag": "PARTICIPANT TESTING / 80 TRIALS",
+        "title": "Guide the participant through a consistent experience.",
+        "body": "I help administer **in-person research sessions** and guide participants through study instructions and the experimental sequence. They solve simple addition problems, view images for short intervals, reproduce display durations and rate image vastness. Running a **standardized protocol** highlights how timing, clarity and the participant experience shape research.",
         "group": "none",
         "layout": "text"
       },
       {
         "tag": "VIRTUAL REALITY / UNITY ENVIRONMENTS",
-        "title": "Prepare VR environments.",
-        "body": "I replace 3D objects, adjust visual properties and troubleshoot **Unity VR environments** under lab guidance.",
+        "title": "Change the scene without changing the task.",
+        "body": "I also help prepare **VR experimental environments in Unity** by replacing 3D objects, changing colors and visual properties and troubleshooting build or instruction-flow issues under lab guidance. It is a practical intersection of immersive media, spatial experience and research methods.",
         "group": "none",
         "layout": "text"
       }
@@ -453,29 +472,28 @@ window.PROJECTS = {
     "type": "NEUROSCIENCE RESEARCH / REAL-WORLD MEMORY",
     "kicker": "RESEARCH PRACTICE / 02",
     "role": "Undergraduate Research Assistant",
-    "headline": "What can everyday experiences reveal about memory?",
-    "intro": "Undergraduate research assistance in **episodic memory and real-world navigation**.",
-    "lead": "May 2026 – Present · University of Utah",
+    "headline": "What can real-world experience reveal about memory?",
+    "intro": "Inman Lab studies memory and cognition in contexts that extend beyond controlled, simplified tasks. I participate in research discussions and contribute to annotation work involving recorded navigation routes.",
+    "lead": "May 2026 – Present · University of Utah\n\nThe lab investigates how memories form during complex everyday experiences, including spatial navigation and changing environmental contexts. Its research connects episodic memory with real-world event boundaries and multiple streams of recorded activity. In my RA role, I support the team through meetings, outreach and annotation work on previously recorded route footage.",
     "sections": [
       {
         "tag": "REAL-WORLD MEMORY / RESEARCH CONTEXT",
-        "title": "Research context.",
-        "body": "The lab examines memory and event boundaries in complex everyday experiences.",
+        "title": "Events unfold beyond the laboratory.",
+        "body": "A continuous journey contains turns, doorways, choices and other transitions that may change how experiences are **segmented into memories**. Inman Lab examines these rich environments and their relationship to cognition and neural activity. This broader research context informs how I think about documenting real experiences.",
         "group": "none",
         "layout": "text"
       },
       {
         "tag": "ROUTE ANNOTATION / RESEARCH ASSISTANCE",
-        "title": "Support the research workflow.",
-        "body": "I annotate recorded navigation material, support participant outreach and participate in weekly research meetings.",
+        "title": "Careful observation becomes structured information.",
+        "body": "I assist with **annotation work** using recorded route videos from earlier campus-navigation data collection, following guidance from the lab team. This means carefully reviewing existing material and organizing observations for the research workflow; it complements **weekly neuroscience meetings and participant-related outreach**.",
         "group": "none",
         "layout": "text"
       }
     ]
   }
 };
-
-window.MEDIA = {
+window.MEDIA={
   "memoria": [
     {
       "src": "assets/memoria/MEMORIA_OBSERVATIONSCREEN.png",
@@ -508,48 +526,10 @@ window.MEDIA = {
       "group": "iteration"
     },
     {
-      "src": "assets/memoria/MEMORIA_COLORLABEL.jpg",
-      "caption": "Optional color labels",
-      "type": "image",
-      "group": "access"
-    },
-    {
-      "src": "assets/memoria/MEMORIA_CSV_EXAMPLE.png",
-      "caption": "Round-level data logging",
-      "type": "image",
-      "group": "data",
-      "wide": true
-    },
-    {
-      "src": "assets/memoria/MEMORIA_HIGHCONTRAST.jpg",
-      "caption": "High-contrast presentation",
-      "type": "image",
-      "group": "access"
-    },
-    {
-      "src": "assets/memoria/MEMORIA_LEVEL1_EXAMPLE.png",
-      "caption": "Early difficulty example",
-      "type": "image",
-      "group": "adaptive"
-    },
-    {
-      "src": "assets/memoria/MEMORIA_LEVEL4_EXAMPLE.png",
-      "caption": "Advanced difficulty example",
-      "type": "image",
-      "group": "adaptive"
-    },
-    {
       "src": "assets/memoria/MEMORIA_SESSIONOVERVIEW.png",
       "caption": "Session performance overview",
       "type": "image",
-      "group": "results",
-      "wide": true
-    },
-    {
-      "src": "assets/memoria/MEMORIA_SETTINGS.jpg",
-      "caption": "Accessibility controls",
-      "type": "image",
-      "group": "access"
+      "group": "results"
     },
     {
       "src": "assets/memoria/MEMORIA_THUMBNAIL.png",
@@ -558,31 +538,37 @@ window.MEDIA = {
       "group": "flow"
     },
     {
-      "src": "assets/memoria/MEMORIA_ALLACCESSIBILITYSETTINGSON.mp4",
-      "caption": "Combined accessibility settings",
-      "type": "video",
-      "poster": "assets/memoria/MEMORIA_ALLACCESSIBILITYSETTINGSON-poster.jpg",
-      "group": "access"
-    },
-    {
-      "src": "assets/memoria/MEMORIA_BEFOREACCESSIBILITY.mp4",
-      "caption": "Initial interface state",
-      "type": "video",
-      "poster": "assets/memoria/MEMORIA_BEFOREACCESSIBILITY-poster.jpg",
-      "group": "access"
-    },
-    {
-      "src": "assets/memoria/MEMORIA_COLORLABEL.mp4",
-      "caption": "Optional color labels",
-      "type": "video",
-      "poster": "assets/memoria/MEMORIA_COLORLABEL-poster.jpg",
-      "group": "access"
-    },
-    {
-      "src": "assets/memoria/MEMORIA_HIGHCONTRAST.mp4",
+      "src": "assets/memoria/MEMORIA_HIGHCONTRAST.jpg",
       "caption": "High-contrast presentation",
-      "type": "video",
-      "poster": "assets/memoria/MEMORIA_HIGHCONTRAST-poster.jpg",
+      "type": "image",
+      "group": "access"
+    },
+    {
+      "src": "assets/memoria/memoria_accessibilitysetting_1.png",
+      "group": "access",
+      "type": "image",
+      "caption": "C# / Accessibility settings implementation",
+      "planned": true,
+      "code": true
+    },
+    {
+      "src": "assets/memoria/MEMORIA_COLORLABEL.jpg",
+      "caption": "Optional color labels",
+      "type": "image",
+      "group": "access"
+    },
+    {
+      "src": "assets/memoria/memoria_accessibilitysetting_2.png",
+      "group": "access",
+      "type": "image",
+      "caption": "C# / Accessibility settings implementation (continued)",
+      "planned": true,
+      "code": true
+    },
+    {
+      "src": "assets/memoria/MEMORIA_SETTINGS.jpg",
+      "caption": "Accessibility controls",
+      "type": "image",
       "group": "access"
     },
     {
@@ -593,36 +579,66 @@ window.MEDIA = {
       "group": "access"
     },
     {
-      "src": "assets/memoria/memoria_accessibilitysetting_1.png",
-      "group": "access",
-      "type": "image",
-      "caption": "C# / Accessibility settings implementation",
-      "wide": true,
-      "planned": true
+      "src": "assets/memoria/MEMORIA_HIGHCONTRAST.mp4",
+      "caption": "High-contrast presentation",
+      "type": "video",
+      "poster": "assets/memoria/MEMORIA_HIGHCONTRAST-poster.jpg",
+      "group": "access"
     },
     {
-      "src": "assets/memoria/memoria_accessibilitysetting_2.png",
-      "group": "access",
+      "src": "assets/memoria/MEMORIA_COLORLABEL.mp4",
+      "caption": "Optional color labels",
+      "type": "video",
+      "poster": "assets/memoria/MEMORIA_COLORLABEL-poster.jpg",
+      "group": "access"
+    },
+    {
+      "src": "assets/memoria/MEMORIA_BEFOREACCESSIBILITY.mp4",
+      "caption": "Initial interface state",
+      "type": "video",
+      "poster": "assets/memoria/MEMORIA_BEFOREACCESSIBILITY-poster.jpg",
+      "group": "access"
+    },
+    {
+      "src": "assets/memoria/MEMORIA_ALLACCESSIBILITYSETTINGSON.mp4",
+      "caption": "Combined accessibility settings",
+      "type": "video",
+      "poster": "assets/memoria/MEMORIA_ALLACCESSIBILITYSETTINGSON-poster.jpg",
+      "group": "access"
+    },
+    {
+      "src": "assets/memoria/MEMORIA_LEVEL1_EXAMPLE.png",
+      "caption": "Early difficulty example",
       "type": "image",
-      "caption": "C# / Accessibility settings implementation (continued)",
-      "wide": true,
-      "planned": true
+      "group": "adaptive"
     },
     {
       "src": "assets/memoria/Memoria_adaptivedifficulty_code.png",
       "group": "adaptive",
       "type": "image",
       "caption": "C# / Performance-driven difficulty adjustment",
-      "wide": true,
-      "planned": true
+      "planned": true,
+      "code": true
+    },
+    {
+      "src": "assets/memoria/MEMORIA_LEVEL4_EXAMPLE.png",
+      "caption": "Advanced difficulty example",
+      "type": "image",
+      "group": "adaptive"
+    },
+    {
+      "src": "assets/memoria/MEMORIA_CSV_EXAMPLE.png",
+      "caption": "Round-level data logging",
+      "type": "image",
+      "group": "data"
     },
     {
       "src": "assets/memoria/memoria_csv_data.png",
       "group": "data",
       "type": "image",
       "caption": "C# / Round-level CSV logging implementation",
-      "wide": true,
-      "planned": true
+      "planned": true,
+      "code": true
     }
   ],
   "panopticon": [

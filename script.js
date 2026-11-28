@@ -70,7 +70,7 @@ function pdfTile(m){
  return `<figure class="media-tile pdf wide-media"><div class="pdf-head"><strong>${cap}</strong><a href="${src}" target="_blank" rel="noopener">Open PDF ↗</a><a href="${src}" download>Download ↓</a></div><iframe src="${src}#view=FitH&toolbar=1" title="${cap} — embedded PDF" loading="lazy"></iframe><figcaption>Original project document · scroll within the viewer. <a href="${src}" target="_blank" rel="noopener">Open separately if your browser does not display PDFs.</a></figcaption></figure>`;
 }
 function tile(m,key){
- const c=esc(m.caption),src=esc(m.src), extra=(m.wide?' wide-media':'')+(m.compact?' compact-media':'')+(m.pixelMotion?' pixel-motion':'')+(m.planned?' planned-media':'');
+ const c=esc(m.caption),src=esc(m.src), extra=(m.wide?' wide-media':'')+(m.compact?' compact-media':'')+(m.pixelMotion?' pixel-motion':'')+(m.planned?' planned-media':'')+(m.code?' code-media':'');
  if(m.type==='pdf')return pdfTile(m);
  if(m.type==='video')return `<figure class="media-tile${extra}"><video controls muted autoplay loop playsinline preload="metadata" ${m.poster?`poster="${esc(m.poster)}"`:''} src="${src}"></video><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">Gameplay video will appear when the file is added.</p>':''}</figure>`;
  return `<figure class="media-tile${extra}"><img class="zoomable ${pixel(key)?'pixel':''}" src="${src}" alt="${c}" loading="lazy" data-zoom="${src}" data-caption="${c}"><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">Code screenshot will appear when the file is added.</p>':''}</figure>`;
@@ -89,6 +89,7 @@ function chapterHTML(section,k,i){
   const before=items.find(x=>x.src.endsWith('MEMORIA_ORIGINAL_INTERFACE.png')),after=items.find(x=>x.src.endsWith('MEMORIA_ACCESSIBLE_INTERFACE.png'));
   if(before&&after)return `<article class="chapter iteration-feature" id="section-${k}-${i}">${header}<div class="iteration-showcase"><div class="comparison-heading"><strong>ACTUAL PROTOTYPE ITERATION</strong><span>EARLY DESIGN → REVISED ACCESSIBLE INTERFACE</span></div><div class="comparison-grid"><figure class="comparison-image"><div class="compare-top"><span>01 / BEFORE</span><strong>EARLY RECONSTRUCTION UI</strong></div><img src="${esc(before.src)}" alt="Original reconstruction interface" loading="lazy"><figcaption>Original · text-labeled rectangular controls</figcaption></figure><figure class="comparison-image"><div class="compare-top"><span>02 / AFTER</span><strong>ACCESSIBILITY OPTIONS ENABLED</strong></div><img src="${esc(after.src)}" alt="Revised interface with shape icons and color labels" loading="lazy"><figcaption>Revised · shape icons, color labels and flexible settings</figcaption></figure></div><p class="comparison-footnote">Informal peer feedback, not formal participant testing. My friend did not personally struggle with the original interface.</p></div></article>`;
  }
+ if(k==='vfx'&&section.group==='effects')return `<article class="chapter visual-chapter vfx-filmstrip-section" id="section-${k}-${i}">${header}<div class="vfx-filmstrip" tabindex="0" aria-label="Nine Unity VFX videos — scroll horizontally">${(media.vfx||[]).map(m=>tile(m,k)).join('')}</div><p class="label filmstrip-hint">SCROLL SIDEWAYS TO EXPLORE ALL NINE VIDEOS →</p></article>`;
  const body=section.group==='none'?'':mediaPanel(k,section.group);
  return `<article class="chapter ${body?'visual-chapter':'text-chapter'}" id="section-${k}-${i}">${header}${body?`<div class="chapter-media">${body}</div>`:''}</article>`;
 }
@@ -110,6 +111,7 @@ return `<div class="hero-media"><img src="${src}" alt="${esc(projects[k].name)} 
 }
 function mainLink(p){return p.link?`<a class="dark-button" href="${esc(p.link[1])}" target="_blank" rel="noopener">${esc(p.link[0])}</a>`:''}
 function introMediaHTML(m,k){if(!m)return '';return `<div class="case-intro-media">${tile({...m,type:m.type||((m.src||'').match(/\.(png|jpe?g|webp|gif)$/i)?'image':'video'),wide:true},k)}</div>`;}
+function reflectionHTML(p){if(!p.reflection)return '';const r=p.reflection;return `<section class="project-reflection"><span class="label">${r.ongoing?'CURRENT PROGRESS':'PROJECT REFLECTION'}</span><h3>${r.ongoing?'Work in progress.':'Reflection & next steps.'}</h3><div class="reflection-grid">${[[r.ongoing?'WHAT I HAVE LEARNED SO FAR':'WHAT I LEARNED',r.learned],[r.ongoing?'CURRENT LIMITATIONS':'LIMITATIONS',r.limits],[r.ongoing?'NEXT MILESTONE':'WHAT’S NEXT',r.next]].map(([label,body])=>`<article><h4>${label}</h4><p>${rich(body)}</p></article>`).join('')}</div></section>`;}
 function openProject(k){
  const p=projects[k];if(!p)return;previous=current==='case'?previous:current;
  const all=media[k]||[], assigned=new Set(p.sections.map(s=>s.group));
@@ -118,7 +120,7 @@ function openProject(k){
  const noArtwork=k==='vaast'||k==='inman';
  $('#case').className='case-screen case-'+k;
  const back=previous==='archive'?'ARCHIVE':previous==='research'?'RESEARCH':previous==='sai'?'SAI':'WORK';
- $('#case-content').innerHTML=`<div class="case-top"><span class="label">${esc(p.kicker)}</span><button id="back-case" class="light-button">← BACK TO ${back}</button></div><div class="case-hero"><div class="case-headline"><span class="label">${esc(p.type)}</span>${p.meta?.status?`<span class="project-status">IN DEVELOPMENT</span>`:''}<h1>${esc(p.name)}</h1><h2>${esc(p.headline)}</h2><p>${rich(p.intro)}</p>${metaHTML(p)}${mainLink(p)}</div>${noArtwork?'':`<div class="case-hero-art">${heroMedia(k)}<p class="label">${k==='panopticon'?'PROJECT IDENTITY / TEAM LOGO':k==='standdown'?'GAMEPLAY / TEAM BUILD':k==='vfx'?'PORTAL / REAL-TIME STUDY':'SELECTED PROJECT WORK'}</p></div>`}</div><div class="case-intro${p.introMedia?' with-media':''}"><div><span class="label">CONTEXT / DESIGN INTENT</span>${String(p.lead).split(/\n\n/).map(par=>`<p class="case-intro-paragraph">${rich(par)}</p>`).join('')}</div>${p.introMedia?introMediaHTML(p.introMedia,k):''}</div><div class="case-chapters">${p.sections.map((s,i)=>chapterHTML(s,k,i)).join('')}</div>${appendix}`;
+ $('#case-content').innerHTML=`<div class="case-top"><span class="label">${esc(p.kicker)}</span><button id="back-case" class="light-button">← BACK TO ${back}</button></div><div class="case-hero"><div class="case-headline"><span class="label">${esc(p.type)}</span>${p.meta?.status?`<span class="project-status">IN DEVELOPMENT</span>`:''}<h1>${esc(p.name)}</h1><h2>${esc(p.headline)}</h2><p>${rich(p.intro)}</p>${metaHTML(p)}${mainLink(p)}</div>${noArtwork?'':`<div class="case-hero-art">${heroMedia(k)}<p class="label">${k==='panopticon'?'PROJECT IDENTITY / TEAM LOGO':k==='standdown'?'GAMEPLAY / TEAM BUILD':k==='vfx'?'UNITY / PORTAL REAL-TIME STUDY':'SELECTED PROJECT WORK'}</p></div>`}</div><div class="case-intro${p.introMedia?' with-media':''}"><div><span class="label">CONTEXT / DESIGN INTENT</span>${String(p.lead).split(/\n\n/).map(par=>`<p class="case-intro-paragraph">${rich(par)}</p>`).join('')}</div>${p.introMedia?introMediaHTML(p.introMedia,k):''}</div><div class="case-chapters">${p.sections.map((s,i)=>chapterHTML(s,k,i)).join('')}</div>${appendix}${reflectionHTML(p)}`;
  $('#back-case').addEventListener('click',()=>show(previous));
  $('#case').querySelectorAll('.planned-media img,.planned-media video').forEach(el=>{
    const reveal=()=>{el.classList.add('hidden');el.closest('figure').querySelector('.media-missing')?.classList.remove('hidden');};
@@ -146,113 +148,4 @@ $('#lightbox-close').addEventListener('click',()=>$('#lightbox').classList.add('
 $('#lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')$('#lightbox').classList.add('hidden')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lightbox').classList.add('hidden')});
 show('home');
-})();
-
-/* VFX Filmstrip Navigation Fix */
-(() => {
-  function setupVFXNavigation() {
-    const strip = document.querySelector('.vfx-filmstrip');
-
-    if (!strip || strip.dataset.navigationReady) return;
-    strip.dataset.navigationReady = 'true';
-
-    strip.style.maxWidth = '100%';
-    strip.style.minWidth = '0';
-    strip.style.overflowX = 'auto';
-
-    const cards = [...strip.querySelectorAll('.media-tile')];
-
-    if (!cards.length) return;
-
-    const nav = document.createElement('div');
-
-    nav.style.cssText = `
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin: 16px 0;
-    `;
-
-    nav.innerHTML = `
-      <button type="button" class="light-button vfx-prev"
-        aria-label="Previous VFX video">← PREV</button>
-
-      <span class="label vfx-count">01 / 09</span>
-
-      <button type="button" class="light-button vfx-next"
-        aria-label="Next VFX video">NEXT →</button>
-    `;
-
-    strip.insertAdjacentElement('afterend', nav);
-
-    const prev = nav.querySelector('.vfx-prev');
-    const next = nav.querySelector('.vfx-next');
-    const count = nav.querySelector('.vfx-count');
-
-    function move(direction) {
-      const gap = parseFloat(getComputedStyle(strip).gap) || 16;
-      const step = cards[0].getBoundingClientRect().width + gap;
-
-      strip.scrollBy({
-        left: direction * step,
-        behavior: 'smooth'
-      });
-    }
-
-    function update() {
-      const gap = parseFloat(getComputedStyle(strip).gap) || 16;
-      const step = cards[0].getBoundingClientRect().width + gap;
-      const max = strip.scrollWidth - strip.clientWidth;
-
-      const first = Math.min(
-        cards.length,
-        Math.round(strip.scrollLeft / step) + 1
-      );
-
-      count.textContent =
-        String(first).padStart(2, '0') +
-        ' / ' +
-        String(cards.length).padStart(2, '0');
-
-      prev.disabled = strip.scrollLeft <= 2;
-      next.disabled = strip.scrollLeft >= max - 2;
-
-      prev.style.opacity = prev.disabled ? '0.35' : '1';
-      next.style.opacity = next.disabled ? '0.35' : '1';
-    }
-
-    prev.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-
-    strip.addEventListener('scroll', update, { passive: true });
-
-    const resizeObserver = new ResizeObserver(() => {
-      if (!strip.isConnected) {
-        resizeObserver.disconnect();
-        return;
-      }
-      update();
-    });
-
-    resizeObserver.observe(strip);
-
-    const hint = nav.nextElementSibling;
-
-    if (hint && hint.classList.contains('label')) {
-      hint.textContent =
-        'USE THE ARROWS OR SWIPE TO EXPLORE ALL NINE VIDEOS.';
-    }
-
-    update();
-  }
-
-  const observer = new MutationObserver(setupVFXNavigation);
-
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true
-  });
-
-  setupVFXNavigation();
 })();

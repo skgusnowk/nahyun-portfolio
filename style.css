@@ -165,3 +165,34 @@
 @media(max-width:1000px){.site-head nav{gap:14px}.site-head nav button{font-size:12px}.case-hero,.case-panopticon .case-hero{grid-template-columns:1fr}.case-hero-art{max-width:none}.case-headline h1,.case-panopticon .case-headline h1{font-size:clamp(46px,8.3vw,82px)}}
 @media(max-width:720px){.site-head{height:auto;min-height:72px;flex-wrap:wrap;padding-top:12px;padding-bottom:8px;gap:4px}.site-head nav{width:100%;overflow-x:auto;gap:16px;flex-wrap:nowrap}.site-head nav button{font-size:12px;padding:9px 0}.case-screen{padding-top:24px}.case-headline h1,.case-panopticon .case-headline h1{font-size:clamp(38px,10vw,62px)}.project-meta>div{grid-template-columns:95px minmax(0,1fr);gap:9px}.media-gallery,.comparison-grid{grid-template-columns:1fr}.asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-screen .media-tile.pdf iframe{height:65vh;min-height:440px}.case-intro,.case-intro.with-media,.case-panopticon .case-intro.with-media{margin:30px 0}.case-chapters .chapter-text h3{font-size:34px}.about-mark{font-size:64px}}
 @media(prefers-reduced-motion:reduce){.orb{transition:none}html{scroll-behavior:auto}}
+
+/* V12 — balanced, readable media; equal-size implementation and outcome tiles. */
+.case-screen{--gallery-width:1020px;--media-height:clamp(190px,22vw,305px)}
+.case-hero-art{max-width:600px;justify-self:center;width:100%}
+.case-intro-media,.case-panopticon .case-intro-media{max-width:720px;margin:20px 0 0}
+.case-intro-media video,.case-panopticon .case-intro-media video{max-height:405px;aspect-ratio:16/9}
+.case-screen .chapter-media,.case-screen .iteration-showcase,.case-screen .media-gallery,.case-screen .asset-grid{max-width:var(--gallery-width);margin-left:auto;margin-right:auto}
+.case-screen .media-gallery{gap:18px;align-items:start}
+.case-screen .media-gallery.single{max-width:650px;grid-template-columns:minmax(0,1fr)}
+.case-screen .media-gallery .wide-media:not(.pdf){max-width:780px;justify-self:center}
+.case-screen .media-tile img,.case-screen .media-tile video,.case-illustration .chapter .media-tile img,.case-panopticon .chapter .media-tile img{height:var(--media-height);width:100%;max-height:305px;aspect-ratio:auto;object-fit:contain}
+.case-screen .media-gallery .wide-media:not(.pdf) img{height:auto;max-height:400px}
+.case-screen .case-intro-media .media-tile video{height:auto;max-height:405px;aspect-ratio:16/9}
+.case-screen .comparison-image img{height:var(--media-height);max-height:305px;object-fit:contain;background:#f2f0f5}
+.case-screen .media-tile.code-media img{height:var(--media-height);max-height:305px;object-fit:contain;background:#f2f0f5}
+.case-screen .asset-grid .media-tile img{height:clamp(120px,14vw,190px)}
+.case-screen .media-tile.pdf{max-width:900px;justify-self:center}
+.case-screen .media-tile.pdf iframe{height:clamp(520px,72vh,850px)}
+.case-screen .vfx-filmstrip{max-width:none;width:100%;gap:16px;overflow-x:auto;display:flex;scroll-snap-type:x proximity;padding:8px 4px 20px;overscroll-behavior-inline:contain}
+.case-screen .vfx-filmstrip .media-tile{flex:0 0 min(510px,82vw);width:auto;scroll-snap-align:start}
+.case-screen .vfx-filmstrip .media-tile video{height:clamp(240px,28vw,320px);max-height:320px;aspect-ratio:auto;object-fit:contain;background:#26232c}
+.filmstrip-hint{margin:12px 0 0}
+.project-reflection{border-top:1px solid var(--line);padding:40px 0 10px;margin:14px 0 0}
+.project-reflection h3{font-size:clamp(30px,3.4vw,52px);letter-spacing:-.065em;line-height:1.05;margin:9px 0 26px}
+.reflection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:var(--gallery-width)}
+.reflection-grid article{border-top:2px solid #bdb7c9;padding-top:12px;min-width:0}
+.reflection-grid h4{font:500 12px/1.4 var(--mono);margin:0 0 8px;color:var(--muted)}
+.reflection-grid p{font-size:16px;line-height:1.65;margin:0;color:#504b57}
+.case-vaast .case-hero,.case-inman .case-hero{grid-template-columns:minmax(0,850px)}
+.case-vaast .case-intro,.case-inman .case-intro{max-width:850px}
+@media(max-width:720px){.case-screen{--media-height:clamp(185px,54vw,305px)}.case-screen .vfx-filmstrip .media-tile{flex-basis:85vw}.case-screen .vfx-filmstrip .media-tile video{height:clamp(180px,50vw,280px)}.reflection-grid{grid-template-columns:1fr}.case-screen .media-gallery .wide-media:not(.pdf){max-width:100%}.case-screen .case-intro-media .media-tile video{height:auto}.case-screen .media-tile.pdf iframe{height:65vh;min-height:440px}}
