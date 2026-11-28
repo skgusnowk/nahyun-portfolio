@@ -1190,10 +1190,14 @@ window.MEDIA={
     },
     {
       "src": "assets/schrodinger/SCHRODINGER_TRELLO.png",
-      "caption": "Production planning",
+      "caption": "Trello / Production tracking and team coordination",
       "type": "image",
       "group": "production",
-      "wide": true
+      "wide": true,
+      "fallbacks": [
+        "assets/trello-production-board.png"
+      ],
+      "planned": true
     },
     {
       "src": "assets/schrodinger/settings.png",

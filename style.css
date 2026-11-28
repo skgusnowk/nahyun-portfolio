@@ -196,3 +196,33 @@
 .case-vaast .case-hero,.case-inman .case-hero{grid-template-columns:minmax(0,850px)}
 .case-vaast .case-intro,.case-inman .case-intro{max-width:850px}
 @media(max-width:720px){.case-screen{--media-height:clamp(185px,54vw,305px)}.case-screen .vfx-filmstrip .media-tile{flex-basis:85vw}.case-screen .vfx-filmstrip .media-tile video{height:clamp(180px,50vw,280px)}.reflection-grid{grid-template-columns:1fr}.case-screen .media-gallery .wide-media:not(.pdf){max-width:100%}.case-screen .case-intro-media .media-tile video{height:auto}.case-screen .media-tile.pdf iframe{height:65vh;min-height:440px}}
+
+/* V13: readable MEMORIA pairs, without resizing unrelated projects. */
+.case-screen.case-memoria{--gallery-width:1160px;--media-height:clamp(260px,28vw,365px)}
+.case-memoria .media-gallery,.case-memoria .comparison-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.case-memoria .media-gallery.single{grid-template-columns:minmax(0,1fr);max-width:850px}
+.case-memoria .media-gallery>.media-tile>img,.case-memoria .media-gallery>.media-tile>video,.case-memoria .comparison-image img,.case-memoria .media-gallery>.code-media>img{height:var(--media-height);max-height:none;object-fit:contain;aspect-ratio:auto}
+/* The CSV and code are equally sized; one-column on smaller screens. */
+.case-memoria .media-gallery>.media-tile{min-width:0}
+.case-memoria .case-intro-media{margin:20px auto 0;max-width:820px}
+.case-memoria .case-intro-media .media-tile video{height:auto;max-height:none;aspect-ratio:16/9}
+.case-schrodinger .schrodinger-gameplay{width:min(100%,850px);margin:0 auto 46px}
+.case-schrodinger .schrodinger-gameplay .case-intro-media{width:100%;max-width:none;margin:12px auto 0}
+.case-schrodinger .schrodinger-gameplay .media-tile video{height:auto;max-height:none;aspect-ratio:16/9}
+/* Keep a real, single-row horizontal scroller and always-visible navigation. */
+.case-vfx .vfx-filmstrip-section{min-width:0;overflow:hidden}
+.case-vfx .filmstrip-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+.case-vfx .filmstrip-buttons{display:flex;gap:8px;flex-shrink:0}
+.case-vfx .filmstrip-buttons button{font-size:18px;padding:7px 14px;line-height:1.2}
+.case-vfx .filmstrip-buttons button:disabled{opacity:.35;cursor:default}
+.case-vfx .vfx-filmstrip{display:flex!important;flex-flow:row nowrap!important;max-width:100%;width:100%;min-width:0;overflow-x:scroll!important;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:auto;scrollbar-color:#93899f #e6e2e9;gap:16px;padding:8px 4px 18px;box-sizing:border-box;touch-action:pan-x pan-y}
+.case-vfx .vfx-filmstrip>.media-tile{flex:0 0 min(510px,82vw)!important;width:min(510px,82vw)!important;min-width:0;max-width:none;scroll-snap-align:start}
+.case-vfx .vfx-filmstrip::-webkit-scrollbar{height:12px;display:block}
+.case-vfx .vfx-filmstrip::-webkit-scrollbar-thumb{background:#93899f;border-radius:8px}
+.case-vfx .vfx-filmstrip::-webkit-scrollbar-track{background:#e6e2e9;border-radius:8px}
+@media(max-width:720px){
+ .case-memoria .media-gallery,.case-memoria .comparison-grid{grid-template-columns:minmax(0,1fr)}
+ .case-screen.case-memoria{--media-height:clamp(220px,66vw,365px)}
+ .case-memoria .media-gallery>.media-tile>img,.case-memoria .media-gallery>.media-tile>video,.case-memoria .comparison-image img,.case-memoria .media-gallery>.code-media>img{height:auto;max-height:none;min-height:0}
+ .case-vfx .vfx-filmstrip>.media-tile{flex-basis: min(510px,82vw)!important}
+}

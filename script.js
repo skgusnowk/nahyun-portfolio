@@ -73,7 +73,7 @@ function tile(m,key){
  const c=esc(m.caption),src=esc(m.src), extra=(m.wide?' wide-media':'')+(m.compact?' compact-media':'')+(m.pixelMotion?' pixel-motion':'')+(m.planned?' planned-media':'')+(m.code?' code-media':'');
  if(m.type==='pdf')return pdfTile(m);
  if(m.type==='video')return `<figure class="media-tile${extra}"><video controls muted autoplay loop playsinline preload="metadata" ${m.poster?`poster="${esc(m.poster)}"`:''} src="${src}"></video><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">Gameplay video will appear when the file is added.</p>':''}</figure>`;
- return `<figure class="media-tile${extra}"><img class="zoomable ${pixel(key)?'pixel':''}" src="${src}" alt="${c}" loading="lazy" data-zoom="${src}" data-caption="${c}"><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">Code screenshot will appear when the file is added.</p>':''}</figure>`;
+ return `<figure class="media-tile${extra}"><img class="zoomable ${pixel(key)?'pixel':''}" src="${src}" alt="${c}" loading="lazy" data-zoom="${src}" data-caption="${c}"${m.fallbacks?` data-fallbacks="${esc(JSON.stringify(m.fallbacks))}"`:""}><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">This image will appear when the file is added.</p>':''}</figure>`;
 }
 function mediaPanel(key,group){
  const featured={memoria:['MEMORIA_THUMBNAIL.png'],standdown:['STANDDOWN_FullGameplay.mp4','StandDown_Logo.png'],schrodinger:['gametitile_background.gif','logo.png'],vfx:[],modeling:['3DModeling_Snorlax3.png'],illustration:['2D_Characters.jpg']};
@@ -89,7 +89,7 @@ function chapterHTML(section,k,i){
   const before=items.find(x=>x.src.endsWith('MEMORIA_ORIGINAL_INTERFACE.png')),after=items.find(x=>x.src.endsWith('MEMORIA_ACCESSIBLE_INTERFACE.png'));
   if(before&&after)return `<article class="chapter iteration-feature" id="section-${k}-${i}">${header}<div class="iteration-showcase"><div class="comparison-heading"><strong>ACTUAL PROTOTYPE ITERATION</strong><span>EARLY DESIGN → REVISED ACCESSIBLE INTERFACE</span></div><div class="comparison-grid"><figure class="comparison-image"><div class="compare-top"><span>01 / BEFORE</span><strong>EARLY RECONSTRUCTION UI</strong></div><img src="${esc(before.src)}" alt="Original reconstruction interface" loading="lazy"><figcaption>Original · text-labeled rectangular controls</figcaption></figure><figure class="comparison-image"><div class="compare-top"><span>02 / AFTER</span><strong>ACCESSIBILITY OPTIONS ENABLED</strong></div><img src="${esc(after.src)}" alt="Revised interface with shape icons and color labels" loading="lazy"><figcaption>Revised · shape icons, color labels and flexible settings</figcaption></figure></div><p class="comparison-footnote">Informal peer feedback, not formal participant testing. My friend did not personally struggle with the original interface.</p></div></article>`;
  }
- if(k==='vfx'&&section.group==='effects')return `<article class="chapter visual-chapter vfx-filmstrip-section" id="section-${k}-${i}">${header}<div class="vfx-filmstrip" tabindex="0" aria-label="Nine Unity VFX videos — scroll horizontally">${(media.vfx||[]).map(m=>tile(m,k)).join('')}</div><p class="label filmstrip-hint">SCROLL SIDEWAYS TO EXPLORE ALL NINE VIDEOS →</p></article>`;
+ if(k==='vfx'&&section.group==='effects')return `<article class="chapter visual-chapter vfx-filmstrip-section" id="section-${k}-${i}">${header}<div class="filmstrip-toolbar"><span class="label">09 UNITY MOTION STUDIES / SCROLL SIDEWAYS</span><div class="filmstrip-buttons"><button class="light-button filmstrip-prev" aria-label="Previous VFX video">←</button><button class="light-button filmstrip-next" aria-label="Next VFX video">→</button></div></div><div class="vfx-filmstrip" tabindex="0" aria-label="Nine Unity VFX videos — scroll horizontally">${(media.vfx||[]).map(m=>tile(m,k)).join('')}</div><p class="label filmstrip-hint">SCROLL SIDEWAYS TO EXPLORE ALL NINE VIDEOS →</p></article>`;
  const body=section.group==='none'?'':mediaPanel(k,section.group);
  return `<article class="chapter ${body?'visual-chapter':'text-chapter'}" id="section-${k}-${i}">${header}${body?`<div class="chapter-media">${body}</div>`:''}</article>`;
 }
@@ -120,15 +120,24 @@ function openProject(k){
  const noArtwork=k==='vaast'||k==='inman';
  $('#case').className='case-screen case-'+k;
  const back=previous==='archive'?'ARCHIVE':previous==='research'?'RESEARCH':previous==='sai'?'SAI':'WORK';
- $('#case-content').innerHTML=`<div class="case-top"><span class="label">${esc(p.kicker)}</span><button id="back-case" class="light-button">← BACK TO ${back}</button></div><div class="case-hero"><div class="case-headline"><span class="label">${esc(p.type)}</span>${p.meta?.status?`<span class="project-status">IN DEVELOPMENT</span>`:''}<h1>${esc(p.name)}</h1><h2>${esc(p.headline)}</h2><p>${rich(p.intro)}</p>${metaHTML(p)}${mainLink(p)}</div>${noArtwork?'':`<div class="case-hero-art">${heroMedia(k)}<p class="label">${k==='panopticon'?'PROJECT IDENTITY / TEAM LOGO':k==='standdown'?'GAMEPLAY / TEAM BUILD':k==='vfx'?'UNITY / PORTAL REAL-TIME STUDY':'SELECTED PROJECT WORK'}</p></div>`}</div><div class="case-intro${p.introMedia?' with-media':''}"><div><span class="label">CONTEXT / DESIGN INTENT</span>${String(p.lead).split(/\n\n/).map(par=>`<p class="case-intro-paragraph">${rich(par)}</p>`).join('')}</div>${p.introMedia?introMediaHTML(p.introMedia,k):''}</div><div class="case-chapters">${p.sections.map((s,i)=>chapterHTML(s,k,i)).join('')}</div>${appendix}${reflectionHTML(p)}`;
+ $('#case-content').innerHTML=`<div class="case-top"><span class="label">${esc(p.kicker)}</span><button id="back-case" class="light-button">← BACK TO ${back}</button></div><div class="case-hero"><div class="case-headline"><span class="label">${esc(p.type)}</span>${p.meta?.status?`<span class="project-status">IN DEVELOPMENT</span>`:''}<h1>${esc(p.name)}</h1><h2>${esc(p.headline)}</h2><p>${rich(p.intro)}</p>${metaHTML(p)}${mainLink(p)}</div>${noArtwork?'':`<div class="case-hero-art">${heroMedia(k)}<p class="label">${k==='panopticon'?'PROJECT IDENTITY / TEAM LOGO':k==='standdown'?'GAMEPLAY / TEAM BUILD':k==='vfx'?'UNITY / PORTAL REAL-TIME STUDY':'SELECTED PROJECT WORK'}</p></div>`}</div><div class="case-intro${p.introMedia?' with-media':''}"><div><span class="label">CONTEXT / DESIGN INTENT</span>${String(p.lead).split(/\n\n/).map(par=>`<p class="case-intro-paragraph">${rich(par)}</p>`).join('')}</div>${p.introMedia&&k!=='schrodinger'?introMediaHTML(p.introMedia,k):''}</div>${k==='schrodinger'&&p.introMedia?`<section class="schrodinger-gameplay"><span class="label">GAMEPLAY / COLLABORATIVE TEAM BUILD</span>${introMediaHTML(p.introMedia,k)}</section>`:''}<div class="case-chapters">${p.sections.map((s,i)=>chapterHTML(s,k,i)).join('')}</div>${appendix}${reflectionHTML(p)}`;
  $('#back-case').addEventListener('click',()=>show(previous));
  $('#case').querySelectorAll('.planned-media img,.planned-media video').forEach(el=>{
-   const reveal=()=>{el.classList.add('hidden');el.closest('figure').querySelector('.media-missing')?.classList.remove('hidden');};
-   el.addEventListener('error',reveal,{once:true});
+   const fallbacks=el.dataset.fallbacks?JSON.parse(el.dataset.fallbacks):[];
+   const reveal=()=>{if(fallbacks.length){const next=fallbacks.shift();el.src=next;el.dataset.zoom=next;return;}el.classList.add('hidden');el.closest('figure').querySelector('.media-missing')?.classList.remove('hidden');};
+   el.addEventListener('error',reveal);
    if(el.tagName==='IMG'&&el.complete&&!el.naturalWidth)reveal();
    if(el.tagName==='VIDEO'&&el.error)reveal();
  });
  show('case');
+ if(k==='vfx'){
+  const strip=$('.vfx-filmstrip'), prev=$('.filmstrip-prev'), next=$('.filmstrip-next');
+  const step=()=>strip.querySelector('.media-tile').getBoundingClientRect().width+parseFloat(getComputedStyle(strip).gap||'0');
+  const sync=()=>{prev.disabled=strip.scrollLeft<=2;next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;};
+  prev.addEventListener('click',()=>strip.scrollBy({left:-step(),behavior:'smooth'}));
+  next.addEventListener('click',()=>strip.scrollBy({left:step(),behavior:'smooth'}));
+  strip.addEventListener('scroll',sync,{passive:true});sync();
+ }
 }
 let cvChecked=false;
 async function checkCV(){
