@@ -262,3 +262,37 @@
   .case-screen.case-panopticon .group-production .media-gallery .readable-image.wide-media>img.inline-art,
   .case-screen.case-stockwave .group-play .media-tile.readable-image>img.inline-art {height:auto;max-height:none}
 }
+
+
+/* V15 — natural-ratio, independently sized evidence and artwork; no letterboxing. */
+.case-screen.case-memoria .group-results,
+.case-screen.case-schrodinger .group-production {--gallery-width:1060px;}
+.case-screen.case-memoria .group-results .media-gallery.single,
+.case-screen.case-schrodinger .group-production .media-gallery.single,
+.case-screen.case-schrodinger .group-production .media-gallery .readable-image.wide-media {max-width:1060px;width:100%;}
+.case-screen.case-memoria .group-results .media-gallery .readable-image>img.inline-art,
+.case-screen.case-schrodinger .group-production .media-gallery .readable-image.wide-media>img.inline-art {height:auto;max-height:none;width:100%;object-fit:contain;background:transparent;}
+.case-screen.case-memoria .group-data {--gallery-width:1400px;}
+.case-screen.case-memoria .group-data .media-gallery {grid-template-columns:minmax(0,1fr);}
+.case-screen.case-memoria .group-data .media-tile.readable-image {width:100%;max-width:1400px;justify-self:center;}
+.csv-image-scroll {width:100%;overflow-x:auto;overscroll-behavior-inline:contain;}
+.case-screen.case-memoria .group-data .csv-image-scroll>img.inline-art {width:100%;height:auto;max-height:none;min-width:1050px;max-width:none;background:transparent;}
+.case-screen.case-memoria .group-data .media-tile.code-media {width:min(100%,570px);justify-self:center;}
+.case-screen.case-stockwave .group-board,.case-screen.case-stockwave .group-play {--gallery-width:1120px;}
+.case-screen.case-stockwave .group-board .media-gallery,.case-screen.case-stockwave .group-play .media-gallery.single {grid-template-columns:minmax(0,1fr);max-width:1080px;}
+.case-screen.case-stockwave .group-board .media-tile.readable-image>img.inline-art,
+.case-screen.case-stockwave .group-play .media-tile.readable-image>img.inline-art {width:100%;height:auto;max-height:none;object-fit:contain;background:transparent;}
+.case-screen.case-illustration .chapter {--gallery-width:980px;}
+.case-screen.case-illustration .chapter .media-gallery {grid-template-columns:minmax(0,1fr);max-width:900px;}
+.case-screen.case-illustration .chapter .media-tile.readable-image {max-width:900px;justify-self:center;}
+.case-screen.case-illustration .group-drawing .media-tile.readable-image {max-width:580px;}
+.case-screen.case-illustration .group-logos .media-tile.readable-image:has(img[src*="2D_UGKNLogo"]) {max-width:360px;}
+.case-screen.case-illustration .chapter .media-tile.readable-image>img.inline-art {height:auto;max-height:none;width:100%;object-fit:contain;background:transparent;}
+.case-screen.case-illustration img[src*="2D_UGKNLogo"] {image-rendering:pixelated;}
+.case-screen.case-illustration .case-hero-art .hero-media {height:auto;aspect-ratio:auto;background:transparent;}
+.case-screen.case-illustration .case-hero-art .hero-media>img {height:auto;max-height:none;display:block;}
+/* Smooth, slow scrolling with manual controls. No snap that could interrupt movement. */
+.case-vfx .vfx-filmstrip {scroll-snap-type:none;scroll-behavior:auto;}
+.case-vfx .vfx-filmstrip>.media-tile {scroll-snap-align:none;}
+.case-vfx .filmstrip-toggle {font:500 11px/1.2 var(--mono);min-width:65px;}
+@media(max-width:720px){.case-vfx .filmstrip-toolbar{flex-wrap:wrap;}.case-screen.case-memoria .group-data .csv-image-scroll>img.inline-art{min-width:1050px;}}

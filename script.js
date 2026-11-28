@@ -40,7 +40,9 @@ const rich=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
 const lookup=(key,frag)=>media[key]?.find(x=>x.src.toLowerCase().endsWith('/'+frag.toLowerCase()+'.png'))||media[key]?.find(x=>x.src.toLowerCase().includes('/'+frag.toLowerCase()+'.'));
 const source=(key,term)=>media[key]?.find(x=>x.src.toLowerCase().includes(term.toLowerCase()))?.src||'';
 let current='home',previous='work',selected='memoria';
+let stopFilmstrip=()=>{};
 function show(page){
+ if(page!=='case')stopFilmstrip();
  if(page==='about') checkCV();
  if(page==='case'){ $('#case').classList.remove('hidden'); $$('.screen').forEach(e=>e.classList.add('hidden')); }
  else{ $$('.screen').forEach(e=>e.classList.toggle('hidden',e.id!==page)); $('#case').classList.add('hidden'); }
@@ -70,14 +72,16 @@ function pdfTile(m){
  return `<figure class="media-tile pdf wide-media"><div class="pdf-head"><strong>${cap}</strong><a href="${src}" target="_blank" rel="noopener">Open PDF ↗</a><a href="${src}" download>Download ↓</a></div><iframe src="${src}#view=FitH&toolbar=1" title="${cap} — embedded PDF" loading="lazy"></iframe><figcaption>Original project document · scroll within the viewer. <a href="${src}" target="_blank" rel="noopener">Open separately if your browser does not display PDFs.</a></figcaption></figure>`;
 }
 function enlargedImage(m,key){
- return m.type==='image' && ((key==='schrodinger' && m.group==='production') || key==='stockwave' || key==='standdown' || (key==='panopticon' && ['production','ui','art'].includes(m.group)));
+ return m.type==='image' && ((key==='memoria' && (m.group==='results'||(m.group==='data'&&!m.code))) || key==='illustration' || (key==='schrodinger' && m.group==='production') || key==='stockwave' || key==='standdown' || (key==='panopticon' && ['production','ui','art'].includes(m.group)));
 }
 function tile(m,key){
  const c=esc(m.caption),src=esc(m.src), extra=(m.wide?' wide-media':'')+(m.compact?' compact-media':'')+(m.pixelMotion?' pixel-motion':'')+(m.planned?' planned-media':'')+(m.code?' code-media':'');
  if(m.type==='pdf')return pdfTile(m);
  if(m.type==='video')return `<figure class="media-tile${extra}"><video controls muted autoplay loop playsinline preload="metadata" ${m.poster?`poster="${esc(m.poster)}"`:''} src="${src}"></video><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">Gameplay video will appear when the file is added.</p>':''}</figure>`;
  const enlarged=enlargedImage(m,key);
- return `<figure class="media-tile${extra}${enlarged?' readable-image':''}"><img class="${enlarged?'inline-art':'zoomable'} ${pixel(key)&&!enlarged?'pixel':''}" src="${src}" alt="${c}" loading="lazy"${enlarged?'':` data-zoom="${src}" data-caption="${c}"`}${m.fallbacks?` data-fallbacks="${esc(JSON.stringify(m.fallbacks))}"`:""}><figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">This image will appear when the file is added.</p>':''}</figure>`;
+ const dataScroll=key==='memoria'&&m.group==='data'&&!m.code;
+ const image=`<img class="${enlarged?'inline-art':'zoomable'} ${pixel(key)&&!enlarged?'pixel':''}" src="${src}" alt="${c}" loading="lazy"${enlarged?'':` data-zoom="${src}" data-caption="${c}"`}${m.fallbacks?` data-fallbacks="${esc(JSON.stringify(m.fallbacks))}"`:''}>`;
+ return `<figure class="media-tile${extra}${enlarged?' readable-image':''}">${dataScroll?`<div class="csv-image-scroll" tabindex="0" role="region" aria-label="Round-level data table; scroll horizontally on narrow screens">${image}</div>`:image}<figcaption>${c}</figcaption>${m.planned?'<p class="media-missing hidden">This image will appear when the file is added.</p>':''}</figure>`;
 }
 function mediaPanel(key,group){
  const featured={memoria:['MEMORIA_THUMBNAIL.png'],standdown:['STANDDOWN_FullGameplay.mp4','StandDown_Logo.png'],schrodinger:['gametitile_background.gif','logo.png'],vfx:[],modeling:['3DModeling_Snorlax3.png'],illustration:['2D_Characters.jpg']};
@@ -93,7 +97,7 @@ function chapterHTML(section,k,i){
   const before=items.find(x=>x.src.endsWith('MEMORIA_ORIGINAL_INTERFACE.png')),after=items.find(x=>x.src.endsWith('MEMORIA_ACCESSIBLE_INTERFACE.png'));
   if(before&&after)return `<article class="chapter iteration-feature" id="section-${k}-${i}">${header}<div class="iteration-showcase"><div class="comparison-heading"><strong>ACTUAL PROTOTYPE ITERATION</strong><span>EARLY DESIGN → REVISED ACCESSIBLE INTERFACE</span></div><div class="comparison-grid"><figure class="comparison-image"><div class="compare-top"><span>01 / BEFORE</span><strong>EARLY RECONSTRUCTION UI</strong></div><img src="${esc(before.src)}" alt="Original reconstruction interface" loading="lazy"><figcaption>Original · text-labeled rectangular controls</figcaption></figure><figure class="comparison-image"><div class="compare-top"><span>02 / AFTER</span><strong>ACCESSIBILITY OPTIONS ENABLED</strong></div><img src="${esc(after.src)}" alt="Revised interface with shape icons and color labels" loading="lazy"><figcaption>Revised · shape icons, color labels and flexible settings</figcaption></figure></div><p class="comparison-footnote">Informal peer feedback, not formal participant testing. My friend did not personally struggle with the original interface.</p></div></article>`;
  }
- if(k==='vfx'&&section.group==='effects')return `<article class="chapter visual-chapter vfx-filmstrip-section" id="section-${k}-${i}">${header}<div class="filmstrip-toolbar"><span class="label">09 UNITY MOTION STUDIES / SCROLL SIDEWAYS</span><div class="filmstrip-buttons"><button class="light-button filmstrip-prev" aria-label="Previous VFX video">←</button><button class="light-button filmstrip-next" aria-label="Next VFX video">→</button></div></div><div class="vfx-filmstrip" tabindex="0" aria-label="Nine Unity VFX videos — scroll horizontally">${(media.vfx||[]).map(m=>tile(m,k)).join('')}</div><p class="label filmstrip-hint">SCROLL SIDEWAYS TO EXPLORE ALL NINE VIDEOS →</p></article>`;
+ if(k==='vfx'&&section.group==='effects')return `<article class="chapter visual-chapter vfx-filmstrip-section" id="section-${k}-${i}">${header}<div class="filmstrip-toolbar"><span class="label">09 UNITY MOTION STUDIES / AUTO SCROLL</span><div class="filmstrip-buttons"><button class="light-button filmstrip-toggle" aria-label="Pause automatic scrolling">PAUSE</button><button class="light-button filmstrip-prev" aria-label="Previous VFX video">←</button><button class="light-button filmstrip-next" aria-label="Next VFX video">→</button></div></div><div class="vfx-filmstrip" tabindex="0" aria-label="Nine Unity VFX videos — scroll horizontally">${(media.vfx||[]).map(m=>tile(m,k)).join('')}</div><p class="label filmstrip-hint">AUTO SCROLL · HOVER TO PAUSE · SWIPE OR USE THE ARROWS</p></article>`;
  const body=section.group==='none'?'':mediaPanel(k,section.group);
  return `<article class="chapter ${body?'visual-chapter':'text-chapter'} group-${esc(section.group)}" id="section-${k}-${i}">${header}${body?`<div class="chapter-media">${body}</div>`:''}</article>`;
 }
@@ -117,7 +121,7 @@ function mainLink(p){return p.link?`<a class="dark-button" href="${esc(p.link[1]
 function introMediaHTML(m,k){if(!m)return '';return `<div class="case-intro-media">${tile({...m,type:m.type||((m.src||'').match(/\.(png|jpe?g|webp|gif)$/i)?'image':'video'),wide:true},k)}</div>`;}
 function reflectionHTML(p){if(!p.reflection)return '';const r=p.reflection;return `<section class="project-reflection"><span class="label">${r.ongoing?'CURRENT PROGRESS':'PROJECT REFLECTION'}</span><h3>${r.ongoing?'Work in progress.':'Reflection & next steps.'}</h3><div class="reflection-grid">${[[r.ongoing?'WHAT I HAVE LEARNED SO FAR':'WHAT I LEARNED',r.learned],[r.ongoing?'CURRENT LIMITATIONS':'LIMITATIONS',r.limits],[r.ongoing?'NEXT MILESTONE':'WHAT’S NEXT',r.next]].map(([label,body])=>`<article><h4>${label}</h4><p>${rich(body)}</p></article>`).join('')}</div></section>`;}
 function openProject(k){
- const p=projects[k];if(!p)return;previous=current==='case'?previous:current;
+ const p=projects[k];if(!p)return;stopFilmstrip();previous=current==='case'?previous:current;
  const all=media[k]||[], assigned=new Set(p.sections.map(s=>s.group));
  const unassigned=all.filter(m=>!assigned.has(m.group)&&!(k==='panopticon'&&m.group==='team'));
  const appendix=unassigned.length?`<section class="chapter visual-chapter"><div class="chapter-text"><span class="label">SUPPORTING MATERIAL</span><h3>Additional work.</h3></div><div class="media-gallery">${unassigned.map(m=>tile(m,k)).join('')}</div></section>`:'';
@@ -135,12 +139,35 @@ function openProject(k){
  });
  show('case');
  if(k==='vfx'){
-  const strip=$('.vfx-filmstrip'), prev=$('.filmstrip-prev'), next=$('.filmstrip-next');
+  const strip=$('.vfx-filmstrip'), prev=$('.filmstrip-prev'), next=$('.filmstrip-next'), toggle=$('.filmstrip-toggle');
   const step=()=>strip.querySelector('.media-tile').getBoundingClientRect().width+parseFloat(getComputedStyle(strip).gap||'0');
-  const sync=()=>{prev.disabled=strip.scrollLeft<=2;next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;};
-  prev.addEventListener('click',()=>strip.scrollBy({left:-step(),behavior:'smooth'}));
-  next.addEventListener('click',()=>strip.scrollBy({left:step(),behavior:'smooth'}));
-  strip.addEventListener('scroll',sync,{passive:true});sync();
+  const max=()=>Math.max(0,strip.scrollWidth-strip.clientWidth);
+  const sync=()=>{prev.disabled=strip.scrollLeft<=2;next.disabled=strip.scrollLeft>=max()-2;};
+  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches, hovering=false, resumeAt=0, last=0, fraction=0, direction=1, frame=0, touching=false;
+  const updateToggle=()=>{toggle.textContent=paused?'PLAY':'PAUSE';toggle.setAttribute('aria-label',paused?'Start automatic scrolling':'Pause automatic scrolling');};
+  const defer=()=>{resumeAt=performance.now()+3500;fraction=0;};
+  toggle.addEventListener('click',()=>{paused=!paused;resumeAt=0;updateToggle();});
+  prev.addEventListener('click',()=>{defer();direction=-1;strip.scrollBy({left:-step(),behavior:'smooth'});});
+  next.addEventListener('click',()=>{defer();direction=1;strip.scrollBy({left:step(),behavior:'smooth'});});
+  strip.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hovering=true;});
+  strip.addEventListener('pointerleave',()=>{hovering=false;});
+  strip.addEventListener('pointerdown',()=>{touching=true;defer();});
+  const release=()=>{if(touching){touching=false;defer();}};
+  window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
+  strip.addEventListener('wheel',defer,{passive:true});strip.addEventListener('keydown',defer);
+  strip.addEventListener('scroll',sync,{passive:true});sync();updateToggle();
+  function tick(now){
+   const dt=last?Math.min(50,now-last):0;last=now;
+   const rect=strip.getBoundingClientRect(), limit=max();
+   if(!paused&&!hovering&&!touching&&!strip.contains(document.activeElement)&&!document.hidden&&now>=resumeAt&&rect.bottom>0&&rect.top<innerHeight&&limit>2){
+    if(direction>0&&strip.scrollLeft>=limit-1){direction=-1;resumeAt=now+1200;fraction=0;}
+    else if(direction<0&&strip.scrollLeft<=1){direction=1;resumeAt=now+1200;fraction=0;}
+    else{fraction+=dt*.035;const pixels=Math.floor(fraction);if(pixels){strip.scrollLeft=Math.max(0,Math.min(limit,strip.scrollLeft+direction*pixels));fraction-=pixels;}}
+   }
+   frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+  stopFilmstrip=()=>{cancelAnimationFrame(frame);window.removeEventListener('pointerup',release);window.removeEventListener('pointercancel',release);stopFilmstrip=()=>{};};
  }
 }
 let cvChecked=false;
