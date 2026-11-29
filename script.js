@@ -130,6 +130,21 @@ function openProject(k){
  const back=previous==='archive'?'ARCHIVE':previous==='research'?'RESEARCH':previous==='sai'?'SAI':'WORK';
  $('#case-content').innerHTML=`<div class="case-top"><span class="label">${esc(p.kicker)}</span><button id="back-case" class="light-button">← BACK TO ${back}</button></div><div class="case-hero"><div class="case-headline"><span class="label">${esc(p.type)}</span>${p.meta?.status?`<span class="project-status">IN DEVELOPMENT</span>`:''}<h1>${esc(p.name)}</h1><h2>${esc(p.headline)}</h2><p>${rich(p.intro)}</p>${metaHTML(p)}${mainLink(p)}</div>${noArtwork?'':`<div class="case-hero-art">${heroMedia(k)}<p class="label">${k==='panopticon'?'PROJECT IDENTITY / TEAM LOGO':k==='standdown'?'GAMEPLAY / TEAM BUILD':k==='vfx'?'UNITY / PORTAL REAL-TIME STUDY':'SELECTED PROJECT WORK'}</p></div>`}</div><div class="case-intro${p.introMedia?' with-media':''}"><div><span class="label">CONTEXT / DESIGN INTENT</span>${String(p.lead).split(/\n\n/).map(par=>`<p class="case-intro-paragraph">${rich(par)}</p>`).join('')}</div>${p.introMedia&&k!=='schrodinger'?introMediaHTML(p.introMedia,k):''}</div>${k==='schrodinger'&&p.introMedia?`<section class="schrodinger-gameplay"><span class="label">GAMEPLAY / COLLABORATIVE TEAM BUILD</span>${introMediaHTML(p.introMedia,k)}</section>`:''}<div class="case-chapters">${p.sections.map((s,i)=>chapterHTML(s,k,i)).join('')}</div>${appendix}${reflectionHTML(p)}`;
  $('#back-case').addEventListener('click',()=>show(previous));
+ // Match both board photographs by intrinsic aspect ratio, without cropping.
+ if(k==='stockwave'){
+  const board=$('#case .group-board .media-gallery');
+  const images=board?[...board.querySelectorAll('figure > img')]:[];
+  if(images.length===2){
+   const fit=()=>{
+    if(images.every(im=>im.naturalWidth>0&&im.naturalHeight>0)){
+     board.style.setProperty('--board-ratio-a',`${images[0].naturalWidth/images[0].naturalHeight}fr`);
+     board.style.setProperty('--board-ratio-b',`${images[1].naturalWidth/images[1].naturalHeight}fr`);
+    }
+   };
+   images.forEach(im=>im.addEventListener('load',fit,{once:true}));fit();
+  }
+ }
+
  $('#case').querySelectorAll('.planned-media img,.planned-media video').forEach(el=>{
    const fallbacks=el.dataset.fallbacks?JSON.parse(el.dataset.fallbacks):[];
    const reveal=()=>{if(fallbacks.length){const next=fallbacks.shift();el.src=next;if(el.hasAttribute('data-zoom'))el.dataset.zoom=next;return;}el.classList.add('hidden');el.closest('figure').querySelector('.media-missing')?.classList.remove('hidden');};

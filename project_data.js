@@ -16,7 +16,7 @@ window.PROJECTS={
       "poster": "assets/memoria/MEMORIA_FULLGAMEPLAY-poster.jpg",
       "caption": "Full gameplay walkthrough"
     },
-    "lead": "I built MEMORIA to explore how time, color, shape and feedback can turn remembering into an interactive experience. I independently developed the reconstruction interface, adaptive progression and session-level performance summaries. **The prototype connects cognitive psychology with interaction design and creative coding**, rather than functioning as a diagnostic or validated assessment.",
+    "lead": "I built MEMORIA to explore how time, color, shape and feedback can turn remembering into an interactive experience. I independently developed the **reconstruction interface, adaptive progression and session-level performance summaries**. **The prototype connects cognitive psychology with interaction design and creative coding**, rather than functioning as a diagnostic or validated assessment.",
     "sections": [
       {
         "tag": "01 / THE INTERACTIVE EXPERIMENT",
@@ -83,7 +83,7 @@ window.PROJECTS={
     "headline": "Design the feeling of being observed.",
     "intro": "An **in-development psychological survival-horror capstone** by a 13-person team. I lead production and contribute UI and 2D art.",
     "hero": "PANOPTICON_LOGO",
-    "lead": "Panopticon is a psychological survival-horror game developed by a 13-person capstone team, with completion planned for Spring 2027. I lead sprint planning, documentation and cross-disciplinary coordination, while also designing selected investigative interfaces and creating texture/2D assets.\n\nThe playtest footage is a collaborative team build. Within it, the forensic photography interface is part of my UI design work; I am not claiming to have programmed the photography mechanic or created the rest of the gameplay.",
+    "lead": "Panopticon is a psychological survival-horror game developed by a 13-person capstone team, with completion planned for Spring 2027. I lead **sprint planning, documentation and cross-disciplinary coordination**, while also designing **selected investigative interfaces and creating texture/2D assets**.\n\nThe playtest footage is a collaborative team build. Within it, the **forensic photography interface** is part of my UI design work; I am not claiming to have programmed the photography mechanic or created the rest of the gameplay.",
     "sections": [
       {
         "tag": "01 / PRODUCTION · SYSTEMS FOR COLLABORATION",
@@ -132,9 +132,9 @@ window.PROJECTS={
     },
     "reflection": {
       "ongoing": true,
-      "learned": "Production and playtesting have reinforced the importance of **clear ownership and clear interaction feedback** in a complex collaborative game.",
-      "limits": "The current build remains in development; photography feedback, camera transitions and the evidence-to-puzzle relationship are still iteration priorities.",
-      "next": "The team’s next steps are to refine investigative interaction and communicate evidence more clearly, then evaluate changes in subsequent playtests."
+      "learned": "Leading a 13-member multidisciplinary team has taught me how to **coordinate different creative perspectives and translate playtest feedback into actionable development priorities**, while balancing usability with the intended psychological atmosphere.",
+      "limits": "The current vertical slice represents only part of the intended experience. **Photography feedback, camera transitions, and the connection between evidence and puzzles** require further refinement to create a more intuitive investigative experience.",
+      "next": "Our next milestone is to **refine the investigative mechanics, develop the Conspiracy Board, and expand narrative progression**, using subsequent playtests to guide improvements toward our planned Spring 2027 completion."
     }
   },
   "standdown": {
@@ -149,7 +149,7 @@ window.PROJECTS={
       "VIEW THE PROJECT ON ITCH.IO",
       "https://kylecampbell.itch.io/stand-down"
     ],
-    "lead": "STAND DOWN uses the uncomfortable space between action and inaction as its primary design material. The decisions, visual atmosphere and character illustrations create tension without requiring traditional combat. My work included game-design documentation, choice-system design, selected 2D character and environment illustrations, and production support.",
+    "lead": "STAND DOWN uses the **uncomfortable space between action and inaction** as its primary design material. The decisions, visual atmosphere and character illustrations create tension without requiring traditional combat. My work included **game-design documentation, choice-system design**, **selected 2D character and environment illustrations**, and production support.",
     "sections": [
       {
         "tag": "EXPERIENCE CONCEPT",
@@ -211,8 +211,8 @@ window.PROJECTS={
     },
     "reflection": {
       "learned": "The project taught me how **pacing, restricted agency and visual atmosphere** can communicate an internal experience without relying on conventional combat.",
-      "limits": "The simulation represents a designed interpretation of vigilance and waiting, not a validated depiction of every military experience or a measure of psychological stress.",
-      "next": "I would examine how players interpret the quieter moments, compare alternative pacing and feedback choices, and refine the narrative around their responses."
+      "limits": "The project was scoped to **Chapter 1**, limiting the opportunity to explore how prolonged uncertainty and repeated decisions could gradually shape the player’s psychological experience.",
+      "next": "I hope to develop subsequent chapters, introducing **evolving character relationships, more consequential choices, and changing psychological tension** throughout the narrative."
     }
   },
   "schrodinger": {
@@ -227,7 +227,7 @@ window.PROJECTS={
       "VIEW GAME ON ITCH.IO",
       "https://katerinawang.itch.io/schrodingers-curiosity"
     ],
-    "lead": "As Lead Producer, UI Designer and 2D Artist, I connected visual consistency with the practical needs of a collaborative team. I created assets that communicate at game scale while coordinating production across disciplines.",
+    "lead": "As **Lead Producer, UI Designer and 2D Artist**, I connected **visual consistency** with the practical needs of a collaborative team. I created assets that communicate at game scale while **coordinating production across disciplines**.",
     "sections": [
       {
         "tag": "PRODUCTION & COORDINATION",
@@ -293,9 +293,9 @@ window.PROJECTS={
       "planned": true
     },
     "reflection": {
-      "learned": "Designing at a small pixel scale taught me to use **silhouette, timing and consistent visual feedback** to communicate, while production required coordinating the needs of art, design and engineering.",
-      "limits": "The project was developed within a course schedule. Its visual system is tailored to this game; broader usability and accessibility have not been established.",
-      "next": "I would explore more systematic testing of menu readability, animation cues and control feedback, and document a reusable pixel-art UI system for future collaborations."
+      "learned": "Designing within a limited pixel resolution taught me how **silhouette, timing, and visual consistency** can communicate personality and functionality. Balancing production and artistic responsibilities also strengthened my cross-disciplinary collaboration skills.",
+      "limits": "The condensed development schedule limited opportunities to explore **more expressive character animations and environmental storytelling**. Maintaining visual consistency across independently produced assets also required careful coordination.",
+      "next": "I hope to expand the game’s visual language through **richer character animations, more interactive environments, and refined UI transitions**, while developing shared visual guidelines to streamline future collaborations."
     }
   },
   "stockwave": {
@@ -306,7 +306,7 @@ window.PROJECTS={
     "headline": "Learn markets through play.",
     "intro": "An original tabletop learning game translating stock-market concepts into **physical rules and player decisions**.",
     "hero": "Stockwave_wholelayout",
-    "lead": "I conceived STOCKWAVE as an interactive learning system rather than a static lesson. Instead of explaining market behavior through lecture alone, it invites players to understand uncertainty through visible choices, shared negotiation and the material logic of cards, money and shifting values. I developed the original concept, event content, stock-value mechanics, rules and visual identity, then led production of its physical form.",
+    "lead": "I conceived STOCKWAVE as an **interactive learning system** rather than a static lesson. Instead of explaining market behavior through lecture alone, it invites players to understand uncertainty through **visible choices, shared negotiation** and the material logic of cards, money and shifting values. I developed the **original concept, event content, stock-value mechanics, rules and visual identity**, then led production of its physical form.",
     "sections": [
       {
         "tag": "SYSTEMS INTO PLAY",
@@ -352,9 +352,9 @@ window.PROJECTS={
       ]
     },
     "reflection": {
-      "learned": "I learned that **rules and physical components are interfaces**: players encounter financial concepts through choices, consequences and the shared interpretation of the game.",
-      "limits": "The game simplifies real markets into a playable model; it is not financial instruction or evidence of measured learning gains.",
-      "next": "I would test whether players can explain key market concepts after play, refine the rulebook using their feedback and explore alternative scenarios for different experience levels."
+      "learned": "I learned that **rules and physical components are interfaces**: players encounter financial concepts through choices, consequences, and the shared interpretation of the game.",
+      "limits": "Simplifying the stock market into a playable system required balancing **financial realism with approachable gameplay**. Players with different levels of financial knowledge may also experience the game’s complexity differently.",
+      "next": "I hope to introduce **more diverse market scenarios, dynamic event cards, and adjustable complexity levels**, allowing players with different levels of financial knowledge to explore economic concepts through play."
     }
   },
   "vfx": {
@@ -365,7 +365,7 @@ window.PROJECTS={
     "headline": "Design with movement.",
     "intro": "Nine real-time visual effects studies, **all created in Unity**.",
     "hero": "vfx_portal",
-    "lead": "I explored particle behavior, light, motion and atmosphere through nine individual Unity effects, rather than a single game. The studies examine how timing and visual cues communicate energy and changes of state.",
+    "lead": "I explored **particle behavior, light, motion and atmosphere** through **nine individual Unity effects**, rather than a single game. The studies examine how timing and visual cues communicate energy and changes of state.",
     "sections": [
       {
         "tag": "MOVEMENT STUDIES",
@@ -382,9 +382,9 @@ window.PROJECTS={
     "kicker": "02 / CREATIVE ARCHIVE · 3D",
     "role": "3D Modeling · Texturing · Environment Art",
     "headline": "Explore form and surface.",
-    "intro": "Character, hard-surface and environment modeling studies.",
+    "intro": "**Character, hard-surface and environment modeling** studies.",
     "hero": "3DModeling_Snorlax3",
-    "lead": "A collection of tools and visual problems rather than a single product: character sculpting, weapon surfacing and spatial layouts require different decisions about how form is perceived.",
+    "lead": "A collection of tools and visual problems rather than a single product: **character sculpting, weapon surfacing and spatial layouts** require different decisions about how form is perceived.",
     "sections": [
       {
         "tag": "ZBRUSH × SUBSTANCE PAINTER",
@@ -415,9 +415,9 @@ window.PROJECTS={
     "kicker": "03 / CREATIVE ARCHIVE · VISUAL",
     "role": "Illustrator · Graphic Designer",
     "headline": "Tell stories through images.",
-    "intro": "Illustration, graphic identity, character and texture studies.",
+    "intro": "**Illustration, graphic identity, character and texture studies**.",
     "hero": "2D_Drawing",
-    "lead": "This archive moves between narrative illustration, graphic identity, character work and surface design. I approach them as different communication problems: how an image holds tension, how a logo creates recognition, and how a texture or character gives form to a world.",
+    "lead": "This archive moves between **narrative illustration, graphic identity, character work and surface design**. I approach them as different communication problems: how an image holds tension, how a logo creates recognition, and how a texture or character gives form to a world.",
     "sections": [
       {
         "tag": "NARRATIVE ILLUSTRATION / VISUAL CONTRAST",
@@ -448,8 +448,8 @@ window.PROJECTS={
     "kicker": "RESEARCH PRACTICE / 01",
     "role": "Undergraduate Research Assistant",
     "headline": "How does an environment change our sense of time?",
-    "intro": "At VAAST Lab, I support participant-facing behavioral research on how visual environments influence time perception, alongside Unity-based VR environment preparation.",
-    "lead": "Aug 2026 – Present · University of Utah\n\nMy work connects two sides of an experiment: consistent participant sessions and careful virtual-environment preparation. In an in-person time-perception study, participants view images, respond to simple addition questions, reproduce the time an image was displayed and rate its apparent vastness. The study involves 80 trials and an approximately 45-minute session.",
+    "intro": "At VAAST Lab, I support **participant-facing behavioral research** on how visual environments influence time perception, alongside **Unity-based VR environment preparation**.",
+    "lead": "Aug 2026 – Present · University of Utah\n\nMy work connects two sides of an experiment: **consistent participant sessions and careful virtual-environment preparation**. In an in-person time-perception study, participants view images, respond to simple addition questions, reproduce the time an image was displayed and rate its apparent vastness. The study involves **80 trials** and an approximately **45-minute session**.",
     "sections": [
       {
         "tag": "PARTICIPANT TESTING / 80 TRIALS",
@@ -473,8 +473,8 @@ window.PROJECTS={
     "kicker": "RESEARCH PRACTICE / 02",
     "role": "Undergraduate Research Assistant",
     "headline": "What can real-world experience reveal about memory?",
-    "intro": "Inman Lab studies memory and cognition in contexts that extend beyond controlled, simplified tasks. I participate in research discussions and contribute to annotation work involving recorded navigation routes.",
-    "lead": "May 2026 – Present · University of Utah\n\nThe lab investigates how memories form during complex everyday experiences, including spatial navigation and changing environmental contexts. Its research connects episodic memory with real-world event boundaries and multiple streams of recorded activity. In my RA role, I support the team through meetings, outreach and annotation work on previously recorded route footage.",
+    "intro": "Inman Lab studies **memory and cognition** in contexts that extend beyond controlled, simplified tasks. I participate in research discussions and contribute to **annotation work** involving recorded navigation routes.",
+    "lead": "May 2026 – Present · University of Utah\n\nThe lab investigates how memories form during complex everyday experiences, including spatial navigation and changing environmental contexts. Its research connects **episodic memory with real-world event boundaries** and multiple streams of recorded activity. In my RA role, I support the team through **meetings, outreach and annotation work** on previously recorded route footage.",
     "sections": [
       {
         "tag": "REAL-WORLD MEMORY / RESEARCH CONTEXT",

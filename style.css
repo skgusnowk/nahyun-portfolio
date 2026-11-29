@@ -324,3 +324,20 @@
 @media(max-width:650px){
  .case-screen.case-stockwave .group-board .media-gallery {grid-template-columns:minmax(0,1fr);gap:16px;}
 }
+
+/* V18 — consistent context/body typography; equal-height, uncropped Stockwave board photos. */
+.case-screen .case-intro:not(.with-media) .case-intro-paragraph,
+.case-screen .case-intro.with-media .case-intro-paragraph,
+.case-screen.case-panopticon .case-intro.with-media .case-intro-paragraph,
+.case-screen .case-chapters .chapter-text p {
+  font-size:17px; line-height:1.65; letter-spacing:0;
+}
+.case-screen .case-intro-paragraph strong,
+.case-screen .chapter-text p strong,
+.case-screen .reflection-grid p strong {font-weight:700;}
+/* Different source aspect ratios: match visible heights and caption baselines, not crop content. */
+@media(min-width:651px){
+  .case-screen.case-stockwave .group-board .media-gallery {
+    grid-template-columns:minmax(0,var(--board-ratio-a,0.75fr)) minmax(0,var(--board-ratio-b,0.59fr));
+  }
+}
